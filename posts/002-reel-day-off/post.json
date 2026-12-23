@@ -1,12 +1,10 @@
 {
-  "status": "draft",
+  "status": "approved",
   "type": "reel",
-  "publish_at": "2026-12-27T19:30",
+  "publish_at": "2026-12-23T19:00",
   "platforms": [
     "instagram",
-    "facebook",
-    "instagram_story",
-    "facebook_story"
+    "facebook"
   ],
   "media": [
     "reel.mp4"

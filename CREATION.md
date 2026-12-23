@@ -1,12 +1,20 @@
 # Créer un Reel GetBackTo (mode d'emploi pour Claude)
 
+Rythme : 1 Reel par jour. Installation :
+- `npm i` (polices), Chrome ou Chromium pour Playwright, ffmpeg.
+- `python3 -m venv ev && ev/bin/pip install "earshot[measure] @ git+https://github.com/Leonxlnx/earshot@613c867"`, puis `EARSHOT=ev/bin/earshot ev/bin/python studio/soundtrack.py ...` (hors du dépôt).
+- Sites autorisés pour les médias : cdn.pixabay.com, cdn.freesound.org.
+- `film.py page.html dossier_bg sortie.mp4 durée son.wav` : `dossier_bg` contient les images 0000.jpg, 0001.jpg… (30 par seconde, 1080x1920) tirées des clips avec ffmpeg.
+
 1. Lire les `post.json` récents : jamais le même sujet, la même accroche ni le même plan vidéo que les 14 derniers.
 2. Prendre le prochain sujet libre ci-dessous et chercher ce qui marche en ce moment sur ce thème.
 3. Plans : Pixabay (Actions → « Chercher des vidéos et des sons »). Mains, gestes, lieux. Pas de marque visible, pas de faux témoignage. Clips bruts hors du dépôt.
 4. Montage : partir de `studio/002-day-off.html` et `studio/film.py`, mais changer la mise en scène. 9 à 18 s, accroche dans la première seconde.
 5. Son : `studio/sound/NNN.json` et `studio/soundtrack.py`. Un son par événement visible, musique différente à chaque fois.
 6. Regarder des images du rendu avant d'enregistrer. Noter les sources dans `SOURCES.md`.
-7. `post.json` : `platforms` = instagram, facebook, instagram_story, facebook_story. Statut `draft`, sauf règle contraire donnée par Lucas.
+7. `post.json` : `platforms` = instagram, facebook. **Pas de story** : Lucas les fait lui-même, comme les commentaires et la bio.
+8. Statut `draft`. Passer à `approved` seulement après le OK de Lucas sur CE Reel, dans la conversation. Publication le jour même à 19 h, heure de Malte.
+9. Cocher le sujet ci-dessous (✅ + numéro du post).
 
 ## Règles de contenu
 - Textes en anglais, simples et chaleureux, adressés au pro. Nouvelle identité (crème, vert #103B38, citron sur fond vert seulement).

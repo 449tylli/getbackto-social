@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = os.environ.get("META_API", "https://graph.facebook.com/v26.0")
 TOKEN = os.environ.get("META_PAGE_TOKEN", "")
 MALTA = ZoneInfo("Europe/Malta")
-MAX_LATE = timedelta(hours=24)
+MAX_LATE = timedelta(hours=3)
 POLL = float(os.environ.get("POLL_SECONDS", "15"))
 
 
@@ -166,11 +166,14 @@ def main():
         elif when > now:
             print(f"{name} : prévu le {when:%d/%m/%Y à %H:%M}")
         elif now - when > MAX_LATE:
-            print(f"ERREUR {name} : date dépassée de plus de 24 h, choisir une nouvelle date"); failed = True
+            print(f"ERREUR {name} : date dépassée de plus de 3 h, choisir une nouvelle date"); failed = True
         elif dry:
             print(f"{name} : partirait maintenant sur {', '.join(post['platforms'])}")
         else:
             ready.append((path, post, files))
+    if ready and not TOKEN:
+        print("META_PAGE_TOKEN absent : rien n'est publié, les posts restent en attente.")
+        return 0
     if ready:
         me, ig = account()
         for path, post, files in ready:
