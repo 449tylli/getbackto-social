@@ -1,14 +1,14 @@
-name: Chercher des vidéos
+name: Chercher des vidéos et des sons
 
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [search, fetch]
+        options: [search, sounds, fetch]
         default: search
       query:
-        description: "search : mots séparés par | — fetch : numéros séparés par des virgules"
+        description: "search ou sounds : mots séparés par | — fetch : numéros séparés par des virgules"
         required: true
 
 permissions:
@@ -34,3 +34,4 @@ jobs:
           name: stock
           path: out/
           retention-days: 1
+          if-no-files-found: ignore

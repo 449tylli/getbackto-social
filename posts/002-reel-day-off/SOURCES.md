@@ -5,4 +5,4 @@ Plans vidéo : Pixabay (Pixabay Content License)
 - https://pixabay.com/videos/id-202987/
 - https://pixabay.com/videos/id-204526/
 
-Son : composition originale (studio/sound_002.py)
+Son : musique et effets fabriqués pour ce Reel avec Earshot (MIT, sons libres), voir studio/sound/002-day-off.json

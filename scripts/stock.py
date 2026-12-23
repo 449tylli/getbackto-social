@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cherche des vidéos libres de droits sur Pixabay.
   MODE=search QUERY="nail salon|barber"  -> liste + planche d'aperçus dans out/
+  MODE=sounds QUERY="scissors|salon ambience" -> sons sur Openverse, domaine public (CC0) seulement
   MODE=fetch  QUERY="123,456"            -> télécharge ces vidéos dans out/
 Les clips bruts ne vont jamais dans le dépôt : seulement la vidéo montée."""
 import io, json, os, pathlib, sys
@@ -9,7 +10,7 @@ from PIL import Image, ImageDraw
 
 KEY, MODE, QUERY = os.environ.get("PIXABAY_API_KEY", ""), os.environ.get("MODE", "search"), os.environ["QUERY"]
 OUT = pathlib.Path("out"); OUT.mkdir(exist_ok=True)
-if not KEY:
+if not KEY and MODE != "sounds":
     sys.exit("Secret PIXABAY_API_KEY absent.")
 
 
@@ -26,7 +27,16 @@ def line(h):
             "url": (h["videos"]["large"]["url"] or m["url"])}
 
 
-if MODE == "search":
+if MODE == "sounds":
+    for q in [x.strip() for x in QUERY.split("|") if x.strip()][:8]:
+        r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm", "page_size": 10}, timeout=60,
+                         headers={"User-Agent": "getbackto-social (https://getbackto.eu)"})
+        if r.status_code != 200:
+            sys.exit(f"Openverse a répondu {r.status_code}")
+        for h in r.json()["results"]:
+            print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round((h.get("duration") or 0) / 1000, 1), "license": h["license"],
+                              "by": h.get("creator"), "page": h["foreign_landing_url"], "url": h["url"]}, ensure_ascii=False))
+elif MODE == "search":
     found, tiles = [], []
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
         for h in api(q=q, per_page=8, video_type="film"):
