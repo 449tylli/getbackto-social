@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1920px;overflow:hidden;background:#0A2C2A;font-family:Inter;color:#F2EFE4;position:relative}
-#bg{position:absolute;inset:0;width:1080px;height:1920px;animation:z1 4s linear 0s,punch 1s cubic-bezier(.1,.8,.2,1) 4s,punch 1s cubic-bezier(.1,.8,.2,1) 5s,z1 1s linear 5.5s,z1 3.5s linear 8s}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;animation:z1 4s linear 0s,punch 1s cubic-bezier(.1,.8,.2,1) 4s,punch 1s cubic-bezier(.1,.8,.2,1) 5s,z1 1s linear 5.5s,z1 5s linear 8s,z1 3s linear 13s}
 @keyframes z1{from{transform:scale(1.02)}to{transform:scale(1.13)}}
 @keyframes punch{from{transform:scale(1.22)}to{transform:scale(1.04)}}
 .s{position:absolute;inset:0;opacity:0;animation:on .001s linear var(--a) forwards,off .001s linear var(--b) forwards}
@@ -24,21 +24,29 @@ h1{font:900 128px/.98 'Inter Tight';letter-spacing:-.04em}
 .big{position:absolute;left:80px;right:80px;top:700px;text-align:center}.big h1{font-size:172px}
 .low{top:1150px}.mid{background:linear-gradient(180deg,rgba(6,24,23,.15),rgba(6,24,23,.1) 45%,rgba(6,24,23,.8) 75%)}
 .green{background:#103B38}
-.card{position:absolute;left:80px;right:80px;top:600px;background:#fff;border-radius:48px;padding:50px;color:#0A2C2A;opacity:0;animation:drop .4s cubic-bezier(.2,1.1,.3,1) 8.05s forwards;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.card{position:absolute;left:80px;right:80px;top:600px;background:#fff;border-radius:48px;padding:50px;color:#0A2C2A;opacity:0;animation:drop .4s cubic-bezier(.2,1.1,.3,1) var(--d) forwards;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .t{font:700 48px Inter}.u{font:500 34px Inter;color:#4F6158;margin-top:8px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
 .slots span{height:112px;border-radius:28px;border:3px solid #DAD5C4;display:grid;place-items:center;font:700 40px Inter;position:relative}
-.pick{animation:tap .3s ease 9s}.pick::after{content:"10:30";position:absolute;inset:-3px;border-radius:28px;background:#103B38;color:#fff;display:grid;place-items:center;opacity:0;animation:on .1s linear 9.1s forwards}
 @keyframes tap{50%{transform:scale(.88)}}
-.btn{margin-top:34px;height:122px;border-radius:34px;background:#103B38;color:#fff;display:grid;place-items:center;font:700 44px Inter;animation:tap .3s ease 9.65s}
-.note{position:absolute;left:80px;right:80px;top:1270px;background:#0A2C2A;border-radius:40px;padding:36px 40px;display:flex;gap:28px;align-items:center;font:500 38px/1.35 Inter;opacity:0;animation:drop .4s cubic-bezier(.2,1.2,.3,1) 10s forwards;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.btn{margin-top:34px;height:122px;border-radius:34px;background:#103B38;color:#fff;display:grid;place-items:center;font:700 44px Inter;animation:tap .3s ease var(--p)}
+.note{position:absolute;left:80px;right:80px;top:1270px;background:#0A2C2A;border-radius:40px;padding:36px 40px;display:flex;gap:28px;align-items:center;font:500 38px/1.35 Inter;opacity:0;animation:drop .4s cubic-bezier(.2,1.2,.3,1) var(--d) forwards;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .note b{display:block;font:700 46px Inter;color:#E3F57A}
 .g{flex:none;width:112px;height:112px;border-radius:26%;background:#F2EFE4;color:#103B38;display:grid;place-items:center}.g svg{width:78%}
 .end{padding:0 80px 200px;display:flex;flex-direction:column;justify-content:center}
 .wm{font:900 196px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}
-.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none;animation:spin .9s cubic-bezier(.2,.9,.2,1) 11.6s backwards}
+.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none;animation:spin .9s cubic-bezier(.2,.9,.2,1) 16.1s backwards}
 @keyframes spin{from{transform:rotate(300deg)}to{transform:none}}
 .end p{font:700 62px/1.25 Inter;margin-top:64px}.url{margin-top:52px;align-self:flex-start;background:#E3F57A;color:#0A2C2A;border-radius:34px;padding:30px 48px;font:700 58px Inter}
+.h2{top:225px}.h2 h1{font-size:132px}.card{top:600px}
+.list{display:grid;gap:22px;margin-top:36px}.list div{height:136px;border-radius:30px;border:3px solid #DAD5C4;padding:0 38px;display:flex;align-items:center;justify-content:space-between;font-size:42px;position:relative}.list small{font:500 34px Inter;color:#4F6158}
+.sv{animation:tap .3s ease var(--p),fill .12s linear calc(var(--p) + .1s) forwards}.sv small{animation:pale .12s linear calc(var(--p) + .1s) forwards}
+.pk{animation:tap .3s ease var(--p),fill .12s linear calc(var(--p) + .1s) forwards}
+@keyframes fill{to{background:#103B38;color:#fff;border-color:#103B38}}@keyframes pale{to{color:#F2EFE4}}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:32px}.days span{height:150px;border-radius:28px;border:3px solid #DAD5C4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 30px Inter}.days b{font:700 46px Inter;margin-top:4px}
+.ok{text-align:center;padding:60px 40px}.tick{width:150px;height:150px;border-radius:50%;background:#103B38;margin:0 auto 34px;display:grid;place-items:center}.tick svg{width:64%}.tick path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s ease 11.65s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.bub{margin-top:28px;background:#F2EFE4;border-radius:34px 34px 34px 10px;padding:36px 40px;font:500 46px/1.35 Inter}
+.wa{background:#167A42;position:relative;overflow:hidden}.wa em{position:absolute;inset:0;display:grid;place-items:center;background:#103B38;color:#E3F57A;font-style:normal;opacity:0;animation:on .08s linear var(--d) forwards}
 </style>
 <img id="bg">
 <div class="s top" style="--a:0s;--b:4s"><div class="head"><div class="clock">Sunday, 23:47</div><h1>POV: it’s<br>your day off</h1></div>
@@ -49,8 +57,18 @@ h1{font:900 128px/.98 'Inter Tight';letter-spacing:-.04em}
 <div class="s mid" style="--a:4s;--b:5.5s"><div class="big low"><h1><span class="w" style="--d:4s">You love</span><br><span class="w lime" style="--d:4.25s">the work.</span></h1></div></div>
 <div class="s mid" style="--a:5.5s;--b:6.5s"><div class="big low"><h1><span class="w" style="--d:5.5s">Not the</span><br><span class="w lime" style="--d:5.75s">DMs.</span></h1></div></div>
 <div class="s green" style="--a:6.5s;--b:8s"><div class="big"><h1><span class="w" style="--d:6.5s">So send</span><br><span class="w lime" style="--d:6.75s">one link.</span></h1></div></div>
-<div class="s dim" style="--a:8s;--b:11.5s"><div class="head" style="top:230px"><h1 style="font-size:116px"><span class="w" style="--d:8s">They pick a slot.</span><br><span class="w lime" style="--d:10s">You’re booked.</span></h1></div>
- <div class="card"><div class="t">Gel nails</div><div class="u">Tuesday · pick a time</div><div class="slots"><span>09:00</span><span class="pick">10:30</span><span>11:45</span><span>14:00</span><span>15:30</span><span>17:00</span></div><div class="btn">Confirm booking</div></div>
- <div class="note"><div class="g"><svg viewBox="5 3 100 100"><path d="M68.4 31.6 A26 26 0 1 0 75.9 52.3" fill="none" stroke="currentColor" stroke-width="15"/><path d="M50 46 L86 46 L86 82 Z" fill="currentColor"/></svg></div><div><b>New booking</b>Sarah · Gel nails · Tue, 10:30</div></div></div>
-<div class="s green end" style="--a:11.5s;--b:99s"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div>
- <p class="w" style="--d:11.8s">Your own booking page.<br>Free during our pilot in Malta.</p><div class="url w" style="--d:12.1s">getbackto.eu</div></div></html>
+<div class="s dim" style="--a:8s;--b:9.5s"><div class="head h2"><h1><span class="w" style="--d:8s">They pick</span><br><span class="w lime" style="--d:8.25s">a service.</span></h1></div>
+ <div class="card" style="--d:8.05s"><div class="t">Choose a service</div><div class="list">
+  <div class="sv" style="--p:8.85s"><b>Gel nails</b><small>45 min</small></div><div><b>Classic manicure</b><small>30 min</small></div><div><b>Nail art</b><small>60 min</small></div></div></div></div>
+<div class="s dim" style="--a:9.5s;--b:11.5s"><div class="head h2"><h1><span class="w" style="--d:9.5s">A day.</span><br><span class="w lime" style="--d:9.75s">A time.</span></h1></div>
+ <div class="card" style="--d:9.5s"><div class="t">Pick a time</div><div class="u">Gel nails · 45 min</div>
+ <div class="days"><span>Mon<b>11</b></span><span class="pk" style="--p:10.1s">Tue<b>12</b></span><span>Wed<b>13</b></span><span>Thu<b>14</b></span><span>Fri<b>15</b></span></div>
+ <div class="slots"><span>09:00</span><span class="pk" style="--p:10.6s">10:30</span><span>11:45</span><span>14:00</span><span>15:30</span><span>17:00</span></div><div class="btn" style="--p:11.1s">Confirm booking</div></div></div>
+<div class="s dim" style="--a:11.5s;--b:13s"><div class="head h2"><h1><span class="w" style="--d:11.5s">They’re</span><br><span class="w lime" style="--d:11.6s">confirmed.</span></h1></div>
+ <div class="card ok" style="--d:11.5s"><div class="tick"><svg viewBox="0 0 48 48"><path d="M12 25 L21 34 L37 15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="t" style="font-size:58px">You’re booked, Sarah!</div><div class="u" style="font-size:40px">Gel nails · Tue 12, 10:30</div></div>
+ <div class="note" style="--d:12s;top:1180px"><div class="g"><svg viewBox="5 3 100 100"><path d="M68.4 31.6 A26 26 0 1 0 75.9 52.3" fill="none" stroke="currentColor" stroke-width="15"/><path d="M50 46 L86 46 L86 82 Z" fill="currentColor"/></svg></div><div><b>New booking</b>Sarah · Gel nails · Tue, 10:30</div></div></div>
+<div class="s dim" style="--a:13s;--b:16s"><div class="head h2"><h1><span class="w" style="--d:13s">Reminder?</span><br><span class="w lime" style="--d:13.5s">One tap.</span></h1></div>
+ <div class="card" style="--d:13.1s"><div class="u" style="margin:0">The day before · ready to send</div><div class="bub">Hi Sarah, reminder 💅 See you tomorrow at 10:30 at Nails by Elena (Gel nails).</div>
+ <div class="btn wa" style="--p:14.6s"><span>Send on WhatsApp</span><em style="--d:14.75s">Sent ✓</em></div></div></div>
+<div class="s green end" style="--a:16s;--b:99s"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div>
+ <p class="w" style="--d:16.3s">Your own booking page.<br>Free during our pilot in Malta.</p><div class="url w" style="--d:16.6s">getbackto.eu</div></div></html>
