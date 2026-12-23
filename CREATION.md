@@ -12,9 +12,16 @@ Rythme : 1 Reel par jour. Installation :
 4. Montage : partir de `studio/002-day-off.html` et `studio/film.py`, mais changer la mise en scène. 9 à 18 s, accroche dans la première seconde.
 5. Son : `studio/sound/NNN.json` et `studio/soundtrack.py`. Un son par événement visible, musique différente à chaque fois.
 6. Regarder des images du rendu avant d'enregistrer. Noter les sources dans `SOURCES.md`.
-7. `post.json` : `platforms` = instagram, facebook. **Pas de story** : Lucas les fait lui-même, comme les commentaires et la bio.
-8. Statut `draft`. Passer à `approved` seulement après le OK de Lucas sur CE Reel, dans la conversation. Publication le jour même à 19 h, heure de Malte.
+7. Image de couverture `cover.jpg` (1080x1920) : le titre lisible au centre, car la grille du profil recadre l'image.
+8. `post.json` : textes Instagram et Facebook, statut `manual`. **Lucas publie lui-même** : ne jamais mettre `approved`, ne rien publier.
 9. Cocher le sujet ci-dessous (✅ + numéro du post).
+
+## Ce qui fait un bon Reel
+- S'inspirer de ce qui perce en ce moment dans la niche (barbiers, ongles, salons, petits commerces) : accroche, rythme, format. Reprendre un mécanisme, jamais copier une vidéo, un texte ou un son.
+- Noter dans `SOURCES.md` les 2 ou 3 exemples ou articles qui ont inspiré le Reel, et pourquoi.
+- Une seule idée par Reel, une situation que le pro a déjà vécue, une fin claire.
+- Plans nets, lumineux, variés, en HD minimum. Refuser un plan moyen plutôt que remplir.
+- Regarder le rendu image par image et recommencer ce qui n'est pas au niveau du 002.
 
 ## Règles de contenu
 - Textes en anglais, simples et chaleureux, adressés au pro. Nouvelle identité (crème, vert #103B38, citron sur fond vert seulement).
