@@ -35,6 +35,24 @@ Installation :
 - Plans nets, lumineux, variés, en HD minimum. Refuser un plan moyen plutôt que remplir.
 - Regarder le rendu image par image et recommencer ce qui n'est pas au niveau du 002.
 
+## Style (prioritaire)
+- **Images claires et lumineuses.** Pas de vidéo sombre : le 002 est la référence pour le rythme et le montage, pas pour la lumière.
+- Rendu humain et simple, jamais « trop IA » ni « luxe » retouché. Fond crème ou vert, emojis Google (Noto) dans les visuels. Vert exact #103B38.
+- Beaux ongles et nail art, personnes au look naturel. Transitions fluides, musique dynamique.
+- Cible n° 1 : les nail artists à Malte. Ensuite barbiers, salons, massage, lash et brow, tatoueurs.
+- Toujours une idée nouvelle, et de préférence quelque chose d'utile à apprendre pour le pro.
+- Contenus sans visage de l'équipe : ne jamais demander à Lucas de se filmer. Pas de prénom ni de signature.
+
+## Légendes
+- Deux légendes différentes : Instagram avec « DM us », Facebook avec le lien https://getbackto.eu.
+- Hashtags **sur les deux**.
+- Ne pas répéter ce qu'on lit déjà sur le visuel : la légende apporte autre chose.
+
+## Livraison
+- Reel : `reel.mp4` + `cover.jpg`. Carrousel : toutes les images dans l'ordre.
+- Envoyer les fichiers à Lucas, puis un message court en français : « à poster vers 19 h (heure de Malte) », les deux légendes chacune dans son bloc de code, une phrase sur l'idée et ce qui l'a inspirée.
+- Une modification demandée : la faire et renvoyer les fichiers. Si elle vaut pour la suite, l'ajouter ici.
+
 ## Règles de contenu
 - Textes en anglais, simples et chaleureux, adressés au pro. Nouvelle identité (crème, vert #103B38, citron sur fond vert seulement).
 - Offre : « Free during our pilot in Malta, for at least 30 days ». Aucun prix.
