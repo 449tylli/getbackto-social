@@ -22,7 +22,8 @@ def api(**p):
 
 def line(h):
     m = h["videos"]["medium"]
-    return {"id": h["id"], "s": h["duration"], "size": f"{m['width']}x{m['height']}", "tags": h["tags"], "by": h["user"], "page": h["pageURL"]}
+    return {"id": h["id"], "s": h["duration"], "size": f"{m['width']}x{m['height']}", "tags": h["tags"], "by": h["user"], "page": h["pageURL"],
+            "url": (h["videos"]["large"]["url"] or m["url"])}
 
 
 if MODE == "search":
