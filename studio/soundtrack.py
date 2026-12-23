@@ -24,6 +24,21 @@ def sound(name, **o):
     return x / max(np.abs(x).max(), 1e-9)
 
 
+def recording(url, start=0., cut=1., lp=None):
+    """Un vrai enregistrement (Openverse / Freesound, domaine public) : passage choisi, sommet à 1."""
+    f = CACHE / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".mp3")
+    if not f.exists():
+        subprocess.run(["curl", "-sSf", "-m", "120", "-o", str(f), url], check=True)
+    af = f"lowpass=f={lp}" if lp else "anull"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(cut), "-i", str(f), "-af", af, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float); return x / max(np.abs(x).max(), 1e-9)
+
+
+def source(c):
+    if "url" in c: return recording(c["url"], c.get("in", 0), c.get("cut", 1), c.get("lp"))
+    return sound(c["sound"], **{k: c[k] for k in ("pitch", "dur", "seed") if k in c})
+
+
 def env(x, ms=5):
     n = int(SR * ms / 1000); return np.sqrt(np.convolve((x ** 2).mean(1), np.ones(n) / n, "same"))
 
@@ -71,7 +86,7 @@ def main():
     spec, out = json.loads(pathlib.Path(sys.argv[1]).read_text()), sys.argv[2]
     n = int(spec["duration"] * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2)); music(mus, spec["music"])
     for c in spec["sfx"]:
-        put(fx, sound(c["sound"], **{k: c[k] for k in ("pitch", "dur", "seed") if k in c}), c["t"], c.get("db", -10), c.get("pan", 0), c.get("align", "start"), c.get("cut"))
+        put(fx, source(c), c["t"], c.get("db", -10), c.get("pan", 0), c.get("align", "start"), c.get("cut"))
     # la musique s'efface un peu sous les effets marqués "duck"
     g = np.ones(n)
     for c in spec["sfx"]:
@@ -88,7 +103,7 @@ def main():
     for c in spec["sfx"]:
         if c.get("db", -10) > -26:
             i = int(c["t"] * SR); w = slice(max(0, i - int(.03 * SR)), min(n, i + int(.2 * SR))); d = e[w].max() - me[w].max()
-            print(f"{c['t']:6.2f}s {c['sound']:<20} {d:+5.1f} dB / musique{'   <- masqué ?' if d < -8 else ''}")
+            print(f"{c['t']:6.2f}s {c.get('sound', 'enregistrement')[:20]:<20} {d:+5.1f} dB / musique{'   <- masqué ?' if d < -8 else ''}")
 
 
 main()
