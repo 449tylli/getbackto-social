@@ -1,6 +1,18 @@
-# Créer un Reel GetBackTo (mode d'emploi pour Claude)
+# Créer les contenus GetBackTo (mode d'emploi pour Claude)
 
-Rythme : 1 Reel par jour. Installation :
+Rythme : 1 contenu par jour (jour de la semaine à Malte).
+- Lundi, mercredi, jeudi, vendredi, dimanche : un Reel.
+- Mardi et samedi : un carrousel de 5 à 7 images.
+
+## Carrousel
+- Images JPEG 1080x1350 (`01.jpg`, `02.jpg`…), `type` = `carousel` dans `post.json`.
+- Image 1 : une accroche qui donne envie de glisser. Ensuite une idée par image, peu de mots, gros texte. Dernière image : appel à l'action et getbackto.eu.
+- Un contenu utile à enregistrer (conseils, erreurs à éviter, étapes), pas une publicité.
+- Fonds : photos ou images tirées de clips Pixabay, plus les couleurs de la marque. Varier la mise en page. Titres à plus de 100 px des bords : la grille du profil recadre.
+- Regarder chaque image avant de livrer.
+
+## Reel
+Installation :
 - `npm i` (polices), Chrome ou Chromium pour Playwright, ffmpeg.
 - `python3 -m venv ev && ev/bin/pip install "earshot[measure] @ git+https://github.com/Leonxlnx/earshot@613c867"`, puis `EARSHOT=ev/bin/earshot ev/bin/python studio/soundtrack.py ...` (hors du dépôt).
 - Sites autorisés pour les médias : cdn.pixabay.com, cdn.freesound.org.
