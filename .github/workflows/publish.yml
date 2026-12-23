@@ -1,0 +1,42 @@
+name: Publier
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # toutes les 30 minutes
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = tester la connexion, dry-run = simuler, publish = publier"
+        type: choice
+        options: [check, dry-run, publish]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3
+      - name: Publier les posts approuvés
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          MODE: ${{ inputs.mode || 'publish' }}
+        run: |
+          git config user.name "getbackto-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          case "$MODE" in
+            check) python scripts/publish.py --check ;;
+            dry-run) python scripts/publish.py --dry-run ;;
+            *) python scripts/publish.py ;;
+          esac
