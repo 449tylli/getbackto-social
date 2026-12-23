@@ -96,12 +96,37 @@ def to_facebook(page, post, files):
     return call("POST", f"{page}/feed", message=text, **media)["id"]
 
 
+def to_instagram_story(ig, post, files):
+    if post["type"] == "reel":
+        c = call("POST", f"{ig}/media", media_type="STORIES", upload_type="resumable")
+        upload(c["uri"], files[0])
+    else:
+        c = call("POST", f"{ig}/media", media_type="STORIES", image_url=public_url(files[0]))
+    wait_ready(c["id"])
+    return call("POST", f"{ig}/media_publish", creation_id=c["id"])["id"]
+
+
+def to_facebook_story(page, post, files):
+    if post["type"] == "reel":
+        s = call("POST", f"{page}/video_stories", upload_phase="start")
+        upload(s["upload_url"], files[0])
+        call("POST", f"{page}/video_stories", upload_phase="finish", video_id=s["video_id"])
+        return s["video_id"]
+    photo = call("POST", f"{page}/photos", url=public_url(files[0]), published="false")["id"]
+    return call("POST", f"{page}/photo_stories", photo_id=photo).get("post_id", photo)
+
+
+SEND = {"instagram": to_instagram, "facebook": to_facebook,
+        "instagram_story": to_instagram_story, "facebook_story": to_facebook_story}
+
+
 def load(path):
     p = json.loads(path.read_text("utf-8"))
     files = [path.parent / m for m in p["media"]]
     problems = [f"fichier absent : {f.name}" for f in files if not f.is_file()]
     if p["type"] not in ("reel", "image", "carousel"):
         problems.append(f"type inconnu : {p['type']}")
+    problems += [f"destination inconnue : {x}" for x in p["platforms"] if x not in SEND]
     if p["type"] == "carousel" and not 2 <= len(files) <= 10:
         problems.append("un carrousel contient 2 à 10 images")
     if p["type"] != "carousel" and len(files) != 1:
@@ -155,8 +180,7 @@ def main():
             results = post.setdefault("results", {})
             for platform in post["platforms"]:
                 try:
-                    results[platform] = {"id": to_instagram(ig["id"], post, files) if platform == "instagram"
-                                         else to_facebook(me["id"], post, files)}
+                    results[platform] = {"id": SEND[platform](ig["id"] if platform.startswith("instagram") else me["id"], post, files)}
                     print(f"{name} : publié sur {platform}")
                 except Exception as e:
                     results[platform] = {"error": str(e)[:300]}
