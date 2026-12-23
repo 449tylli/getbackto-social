@@ -1,0 +1,33 @@
+name: Chercher des vidéos
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [search, fetch]
+        default: search
+      query:
+        description: "search : mots séparés par | — fetch : numéros séparés par des virgules"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.3 pillow==11.0.0
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          QUERY: ${{ inputs.query }}
+        run: python scripts/stock.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock
+          path: out/
+          retention-days: 1
