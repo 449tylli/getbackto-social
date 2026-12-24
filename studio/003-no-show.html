@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE4;font-family:Inter,'Noto Color Emoji';color:#0A2C2A;position:relative;--b:.46875s}
+/* le cadre vidéo */
+#win{position:absolute;left:60px;top:640px;width:960px;height:880px;border-radius:64px;overflow:hidden;background:#103B38;box-shadow:0 30px 70px rgba(16,59,56,.22)}
+#bg{width:100%;height:100%;object-fit:cover;display:block}
+#vhs{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(242,239,228,.22) 0 5px,transparent 5px 14px);display:grid;place-items:center}
+#vhs svg{width:330px;filter:drop-shadow(0 10px 30px rgba(10,44,42,.6))}
+/* heure + progression */
+#clock{position:absolute;left:60px;top:228px;height:92px;padding:0 34px;border-radius:46px;background:#103B38;color:#E3F57A;font:700 50px/92px Inter;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{position:absolute;right:60px;top:259px;display:flex;gap:14px}#dots i{width:62px;height:30px;border-radius:15px;background:#D9D4C2;overflow:hidden}#dots i b{display:block;height:100%;width:0;background:#103B38;border-radius:15px}
+h1{position:absolute;left:60px;right:40px;top:360px;font:900 176px/.94 'Inter Tight';letter-spacing:-.04em;word-spacing:.07em;color:#103B38;opacity:0;white-space:nowrap}
+h1 small{font:inherit;color:#4F6158;opacity:.55;margin-right:.18em}
+.q{position:absolute;left:100px;top:1420px;white-space:nowrap;background:#fff;border-radius:44px 44px 44px 12px;padding:36px 48px;font:700 58px/1.22 Inter,'Noto Color Emoji';opacity:0;box-shadow:0 24px 60px rgba(16,59,56,.28);transform-origin:0 100%}
+#card{position:absolute;left:60px;right:60px;top:640px;background:#fff;border-radius:64px;padding:56px;opacity:0;box-shadow:0 30px 70px rgba(16,59,56,.22)}
+#card .u{font:700 38px Inter;color:#4F6158;display:flex;justify-content:space-between}
+.bub{margin-top:36px;background:#E9F3E4;border-radius:40px 40px 40px 12px;padding:46px 48px;font:500 60px/1.36 Inter,'Noto Color Emoji'}
+.btn{margin-top:40px;height:156px;border-radius:44px;background:#167A42;color:#fff;display:grid;place-items:center;font:700 56px Inter}
+#end{position:absolute;inset:0;background:#103B38;color:#F2EFE4;padding:0 70px 160px;display:flex;flex-direction:column;justify-content:center;clip-path:circle(0 at 50% 60%)}
+.wm{font:900 200px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none}
+#end p{font:700 66px/1.25 Inter;margin-top:60px}.url{margin-top:56px;align-self:flex-start;background:#E3F57A;color:#0A2C2A;border-radius:36px;padding:32px 52px;font:700 64px Inter}
+body.cover #dots,body.cover #clock{display:none}body.cover #win{left:120px;width:840px;top:790px;height:770px}body.cover h1{left:120px;top:460px;font-size:142px!important}
+</style>
+<div id="clock"></div><div id="dots"></div>
+<div id="win"><img id="bg"><div id="vhs"><svg viewBox="0 0 100 60"><path d="M48 4 V56 L6 30Z M94 4 V56 L52 30Z" fill="#F2EFE4" stroke="#F2EFE4" stroke-width="6" stroke-linejoin="round"/></svg></div></div>
+<div id="heads"></div><div id="quotes"></div>
+<div id="card"><div class="u"><span>Reminder · tomorrow 10:00</span><span>Sarah</span></div><div class="bub">Hi Sarah, reminder 💅 See you tomorrow at 10:00 at Nails by Elena (Gel nails).</div><div class="btn">Send on WhatsApp</div></div>
+<div id="end"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div>
+<p>Reminders, ready to send<br>from your WhatsApp.<br>Free during our<br>pilot in Malta.</p><div class="url">getbackto.eu</div></div>
+<script>
+// Tout est calculé à partir du temps t (secondes) : seek(t) dessine l'image. Unité : le temps de musique.
+const B=60/128,$=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const pop=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9)},ease=x=>1-Math.pow(1-cl(x),4);
+const S=[ // de, à, heure, titre, bulle
+ [0,4,'10:00 · Sarah · Gel nails','The 5 stages<br>of a no-show','',140],
+ [4,7,'10:02','<small>1</small>Hope','“She’s probably parking.”'],
+ [7,10,'10:09','<small>2</small>The window','“Is that her?”'],
+ [10,13,'10:16','<small>3</small>Suspicion','“She’s online…” 👀'],
+ [13,17,'10:23','<small>4</small>Rage','“SHE POSTED A STORY?!”'],
+ [17,20,'10:30','<small>5</small>Acceptance','“I’m fine. Totally fine.”'],
+ [20,22,'','Rewind.',''],
+ [22,28,'The day before','One reminder.',''],
+ [28,31,'The day before','She’d forgotten.','“Omg, that’s tomorrow?!<br>Thank you! See you at 10 😅”',138],
+ [31,34,'10:00','She’s here.','“Same colour again?” 💅']];
+S.forEach((s,i)=>{$('#heads').insertAdjacentHTML('beforeend',`<h1 ${s[5]?`style="font-size:${s[5]}px"`:''}>${s[3]}</h1>`);$('#quotes').insertAdjacentHTML('beforeend',`<div class="q">${s[4]}</div>`)});
+$('#dots').innerHTML='<i><b></b></i>'.repeat(5);
+const H=[...document.querySelectorAll('h1')],Q=[...document.querySelectorAll('.q')],D=[...document.querySelectorAll('#dots b')];
+// titres ajustés à la largeur
+document.fonts.ready.then(()=>{H.forEach(h=>{h.style.display='inline-block';h.style.right='auto';const f=parseFloat(getComputedStyle(h).fontSize),w=h.scrollWidth;if(w>960)h.style.fontSize=f*960/w+'px'})});
+function seek(t){
+ const b=t/B+1e-4,n=S.findIndex(s=>b>=s[0]&&b<s[1]),i=n<0?S.length-1:n,s=S[i],x=b-s[0];
+ H.forEach((h,k)=>{const on=k==i;h.style.opacity=on?1:0;if(on){const p=i==0?1:pop(x/.9);h.style.transform=`translateY(${(1-p)*46}px) scale(${.94+.06*p})`;h.style.transformOrigin='0 60%'}});
+ Q.forEach((q,k)=>{const on=k==i&&S[k][4]&&x>=.5;q.style.opacity=on?1:0;if(on){const p=pop((x-.5)/.8);q.style.transform=`scale(${.6+.4*p}) rotate(${-2.2*p}deg)`}});
+ // l'heure : elle roule entre deux étapes, repart en arrière au « Rewind »
+ let c=s[2];
+ if(i>0&&i<6&&x<.7){const m=S.slice(0,6).map(z=>+z[2].slice(3));c='10:'+String(Math.round(m[i-1]+(m[i]-m[i-1])*cl(x/.7))).padStart(2,'0')}
+ if(i==6){let m=630-cl(x/1.9)*1380;m=(m+2880)%1440;c=String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0')}
+ $('#clock').textContent=c;
+ // progression
+ D.forEach((d,k)=>{let v=i<6?(i-1>k?1:i-1==k?cl(x/(s[1]-s[0])):0):i==6?cl(5*(1-x/1.8)-k):0;d.style.width=v*100+'%'});
+ $('#dots').style.opacity=i>0&&i<=6?1:0;
+ // cadre vidéo : petit choc à chaque coupe, tremblement pour la colère
+ const w=$('#win'),hit=i==0?0:1-ease(x/.8);let tr=`scale(${1+.035*hit})`;
+ if(i==4){const a=9*Math.exp(-Math.max(0,x-.75)*.9)*(x>.75);tr+=` translate(${Math.sin(t*95)*a}px,${Math.cos(t*81)*a}px)`}
+ w.style.transform=tr;$('#bg').style.transform=`scale(${1.02+.05*x/4+.08*hit})`;
+ w.style.opacity=i==7?0:1;$('#vhs').style.opacity=i==6?1:0;$('#vhs').style.backgroundPositionY=(t*900%14)+'px';$('#vhs svg').style.transform=`scale(${1+.08*Math.sin(b*Math.PI*2)})`;
+ // le message
+ const card=$('#card');if(i==7){const p=pop(x/1.1);card.style.opacity=1;card.style.transform=`translateY(${(1-p)*120}px)`;
+  const k=cl(1-Math.abs(x-3.5)/.35),sent=x>=3.7,bt=$('.btn');bt.style.transform=`scale(${1-.08*k})`;bt.textContent=sent?'Sent ✓':'Send on WhatsApp';bt.style.background=sent?'#103B38':'#167A42';bt.style.color=sent?'#E3F57A':'#fff'}else card.style.opacity=0;
+ // fin
+ const e=b-34;$('#end').style.clipPath=`circle(${e<0?0:ease(e/1.3)*1700}px at 50% 60%)`;
+ $('.wm svg').style.transform=`rotate(${300*(1-ease((e-.2)/2))}deg)`;
+ [['#end p',.6],['.url',1.1]].forEach(([q,d])=>{const p=pop((e-d)/1),z=$(q);z.style.opacity=e>d?1:0;z.style.transform=`translateY(${(1-p)*50}px)`});
+}
+seek(0);
+</script></html>

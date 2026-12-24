@@ -61,7 +61,7 @@ Installation :
 
 ## Sujets
 1. ✅ Jour de repos et messages (002)
-2. Le client qui ne vient pas (no-show)
+2. ✅ Le client qui ne vient pas (no-show) (003)
 3. Barbier : téléphone qui sonne pendant une coupe
 4. « Time to come back » : la cliente régulière qui oublie
 5. Le carnet papier contre l'agenda

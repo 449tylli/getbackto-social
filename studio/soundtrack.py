@@ -77,6 +77,14 @@ def music(bus, m):
     put(bus, sound("note/upright_bass", pitch=m["chords"][0][0] if "final_bass" not in m else m["final_bass"]), b, -8)
 
 
+def pluck(bus, m):
+    """Style léger et malicieux : pizzicatos, contrebasse et claquements de doigts, sans batterie. riff : [temps, note, niveau]"""
+    beat = 60 / m["bpm"]
+    for k, n, *db in m["riff"]: put(bus, sound(m.get("voice", "note/pizzicato"), pitch=n), m["from"] + k * beat, db[0] if db else -9, .25 if int(k * 2) % 2 else -.15)
+    for k, n in m.get("bass", []): put(bus, sound("note/upright_bass", pitch=n), m["from"] + k * beat, -7, fade=beat * .8)
+    for k in m.get("snaps", []): put(bus, sound("snap/finger"), m["from"] + k * beat, -14, .2)
+
+
 def lufs(wav):
     r = subprocess.run(["ffmpeg", "-i", wav, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex("{"):]); return float(j["input_i"]), float(j["input_tp"])
@@ -85,6 +93,7 @@ def lufs(wav):
 def main():
     spec, out = json.loads(pathlib.Path(sys.argv[1]).read_text()), sys.argv[2]
     n = int(spec["duration"] * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2)); music(mus, spec["music"])
+    for m in spec.get("plucks", []): pluck(mus, m)
     for c in spec["sfx"]:
         put(fx, source(c), c["t"], c.get("db", -10), c.get("pan", 0), c.get("align", "start"), c.get("cut"))
     # la musique s'efface un peu sous les effets marqués "duck"

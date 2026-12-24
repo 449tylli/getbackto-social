@@ -16,7 +16,7 @@ with sync_playwright() as p:
     for n, t in enumerate(times):
         f = bg / f"{round(t*30):04d}.jpg"
         src = "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() if f.exists() else ""
-        g.evaluate("async([t,s])=>{document.getAnimations().forEach(a=>a.currentTime=t*1000);const i=document.getElementById('bg');i.style.visibility=s?'visible':'hidden';if(s){i.src=s;await i.decode()}}", [t, src])
+        g.evaluate("async([t,s])=>{document.getAnimations().forEach(a=>a.currentTime=t*1000);window.seek&&seek(t);const i=document.getElementById('bg');i.style.visibility=s?'visible':'hidden';if(s){i.src=s;await i.decode()}}", [t, src])
         shot = g.screenshot(type="jpeg", quality=92)
         if stills: pathlib.Path(f"/tmp/st_{n:02d}.jpg").write_bytes(shot)
         else: ff.stdin.write(shot)
