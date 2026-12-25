@@ -85,6 +85,19 @@ def pluck(bus, m):
     for k in m.get("snaps", []): put(bus, sound("snap/finger"), m["from"] + k * beat, -14, .2)
 
 
+def groove(bus, m):
+    """Boucle libre, par exemple une musique qui s'arrête et repart. tracks : {son, note?, pas (un caractère par double croche, x = joué)} ; line : [double croche, note]"""
+    step = 60 / m["bpm"] / 4; loop = m.get("loop", 32)
+    for a, b in m["parts"]:
+        for k in range(round((b - a) / step)):
+            t, i = a + k * step, (k + (round((a - m["parts"][0][0]) / step) if m.get("follow") else 0)) % loop
+            for tr in m["tracks"]:
+                o = {"pan": tr.get("pan", 0), "fade": min(tr.get("len", 4) * step, b - t)}
+                if "steps" in tr and tr["steps"][i % len(tr["steps"])] == "x": put(bus, sound(tr["sound"]), t, tr["db"], **o)
+                for j, n in tr.get("line", []):
+                    if j == i: put(bus, sound(tr["sound"], pitch=n), t, tr["db"], **o)
+
+
 def lufs(wav):
     r = subprocess.run(["ffmpeg", "-i", wav, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex("{"):]); return float(j["input_i"]), float(j["input_tp"])
@@ -92,7 +105,9 @@ def lufs(wav):
 
 def main():
     spec, out = json.loads(pathlib.Path(sys.argv[1]).read_text()), sys.argv[2]
-    n = int(spec["duration"] * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2)); music(mus, spec["music"])
+    n = int(spec["duration"] * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2)); 
+    if "bpm" in spec["music"]: music(mus, spec["music"])
+    for m in spec.get("grooves", []): groove(mus, m)
     for m in spec.get("plucks", []): pluck(mus, m)
     for c in spec["sfx"]:
         put(fx, source(c), c["t"], c.get("db", -10), c.get("pan", 0), c.get("align", "start"), c.get("cut"))
