@@ -28,3 +28,7 @@ Bruitages réels, domaine public (CC0), via Openverse :
 Prénoms, dates et heures à l'écran : des exemples.
 
 Refaire : studio/004-frames.py (images de fond), studio/soundtrack.py, puis studio/film.py avec studio/004-four-calls.html (18 s) et studio/004-cover.py.
+
+Versions avec une vraie musique (Openverse, CC0) :
+- reel-musique-disco.mp4 : Disco funk loops 001 remix 2 short loop with drums 120 bpm.wav, josefpres, https://freesound.org/people/josefpres/sounds/569377 (studio/sound/004-disco.json)
+- reel-musique-house.mp4 : House loops 101 simple mix 120 bpm.wav, josefpres, https://freesound.org/people/josefpres/sounds/594786 (studio/sound/004-house.json)

@@ -22,7 +22,7 @@ Installation :
 2. Prendre le prochain sujet libre ci-dessous et chercher ce qui marche en ce moment sur ce thème.
 3. Plans : Pixabay (Actions → « Chercher des vidéos et des sons »). Mains, gestes, lieux. Pas de marque visible, pas de faux témoignage. Clips bruts hors du dépôt.
 4. Montage : partir de `studio/002-day-off.html` et `studio/film.py`, mais changer la mise en scène. 9 à 18 s, accroche dans la première seconde.
-5. Son : `studio/sound/NNN.json` et `studio/soundtrack.py`. Un son par événement visible, musique différente à chaque fois.
+5. Musique : une vraie musique libre d'Openverse (https://github.com/WordPress/openverse), choisie dans `studio/sound/MUSIQUES.md` ou cherchée avec Actions → `music`, posée avec `tracks` (exemple : `studio/sound/004-disco.json`). Bruitages : `studio/sound/NNN.json` et `studio/soundtrack.py`. Un son par événement visible, musique différente à chaque fois.
 6. Regarder des images du rendu avant d'enregistrer. Noter les sources dans `SOURCES.md`.
 7. Image de couverture `cover.jpg` (1080x1920) : le titre lisible au centre, car la grille du profil recadre l'image.
 8. `post.json` : textes Instagram et Facebook, statut `manual`. **Lucas publie lui-même** : ne jamais mettre `approved`, ne rien publier.

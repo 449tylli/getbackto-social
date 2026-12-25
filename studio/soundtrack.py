@@ -98,6 +98,15 @@ def groove(bus, m):
                     if j == i: put(bus, sound(tr["sound"], pitch=n), t, tr["db"], **o)
 
 
+def track(bus, m):
+    """Une vraie musique (Openverse, CC0 ou CC BY) posée par morceaux. parts : [début, fin dans le Reel, départ dans la musique] ; fade : fondu final"""
+    for a, b, at in m["parts"]:
+        x = recording(m["url"], at, b - a); k = min(int(.012 * SR), len(x)); x[:k // 3] *= np.linspace(0, 1, k // 3)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
+        if m.get("eq", True):  # un peu plus de clarté sur un téléphone
+            x = x + .6 * sosfilt(butter(1, 2500, "highpass", fs=SR, output="sos"), x, axis=0); x /= max(np.abs(x).max(), 1e-9)
+        put(bus, x, a, m.get("db", -4), align="raw")
+
+
 def lufs(wav):
     r = subprocess.run(["ffmpeg", "-i", wav, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex("{"):]); return float(j["input_i"]), float(j["input_tp"])
@@ -108,6 +117,7 @@ def main():
     n = int(spec["duration"] * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2)); 
     if "bpm" in spec["music"]: music(mus, spec["music"])
     for m in spec.get("grooves", []): groove(mus, m)
+    for m in spec.get("tracks", []): track(mus, m)
     for m in spec.get("plucks", []): pluck(mus, m)
     for c in spec["sfx"]:
         put(fx, source(c), c["t"], c.get("db", -10), c.get("pan", 0), c.get("align", "start"), c.get("cut"))
