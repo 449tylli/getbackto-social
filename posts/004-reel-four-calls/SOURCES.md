@@ -6,10 +6,17 @@ Inspirations (mécanismes seulement, rien de copié) :
 - https://www.socialmon.ai/blog/60-viral-reels-hooks-with-examples-that-stop-the-scroll : commencer en pleine action, sans introduction.
 (Chiffres de ces sites : des observations d'éditeurs, pas des garanties.)
 
-Plans vidéo : Pixabay (Pixabay Content License)
-- https://pixabay.com/videos/id-39763/ (tondeuse ; petit logo du polo effacé)
-- https://pixabay.com/videos/id-39761/ (barbier, client et client qui attend ; petit logo du polo effacé)
-- https://pixabay.com/videos/id-39766/ (client qui rit)
+Plans vidéo : Pexels, licence Pexels (gratuit), Pavel Danilyuk, un seul et même tournage
+(2e version, à la demande de Lucas : les premiers plans Pixabay n'étaient pas assez beaux ni modernes)
+- https://www.pexels.com/video/7426668/
+- https://www.pexels.com/video/7426314/
+- https://www.pexels.com/video/7426300/
+- https://www.pexels.com/video/7426422/
+- https://www.pexels.com/video/7426710/
+- https://www.pexels.com/video/7426678/
+- https://www.pexels.com/video/7426681/
+- https://www.pexels.com/video/7426302/
+- https://www.pexels.com/video/7426674/
 
 Son : musique et effets fabriqués pour ce Reel avec Earshot (MIT, sons libres), voir studio/sound/004-four-calls.json
 

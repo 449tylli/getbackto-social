@@ -40,7 +40,7 @@ body.cover .h span{font-size:98px}body.cover .h{bottom:720px;left:130px}
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const pop=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9)},ease=x=>1-Math.pow(1-cl(x),4);
 const CALLS=[[1.5,3,'“You open today?”'],[4,5.5,'“How much for a fade?”'],[6,7.5,'“Got anything at 5?”'],[8,9.5,'“Me again. 5:30?”']];
-const HEADS=[[0,1.5,'One haircut.','Four phone calls.'],[9.5,11,'Half a fade.','Next client’s here.'],[11,14,'They book online.','You keep cutting.'],[14,16,'On time.','Next, please.']];
+const HEADS=[[0,1.5,'One haircut.','Four phone calls.'],[9.5,11,'Half a haircut.','Next client’s here.'],[11,14,'They book online.','You keep cutting.'],[14,16,'On time.','Next, please.']];
 const CLOCK=[[0,'11:42'],[3,'11:45'],[5.5,'11:51'],[7.5,'11:56'],[9.5,'12:03'],[11,'11:42']];
 const NOTES=[[11.75,'Luke · Skin fade · Sat 2 Jan, 10:30'],[13,'Jake · Beard trim · Tue 5 Jan, 17:00'],[14.25,'Karl · Haircut · Wed 6 Jan, 17:30']];
 $('#hs').innerHTML=HEADS.map(h=>`<div class="h"><span>${h[2]}</span><span class="g">${h[3]}</span></div>`).join('')+CALLS.map(c=>`<div class="q">${c[2]}</div>`).join('');
@@ -51,7 +51,7 @@ function seek(t){
  HE.forEach((h,i)=>{const [a,b]=HEADS[i],on=t>=a&&t<b;h.style.opacity=on?1:0;if(on)[...h.children].forEach((s,k)=>{const d=i==0?(k?.0:0):k*.3,p=i==0?1:pop((t-a-d)/.4);s.style.opacity=i==0||t-a>=d?1:0;s.style.transform=`translateY(${(1-p)*60}px) rotate(${k?-1.6:0}deg)`})});
  QE.forEach((q,i)=>{const on=i==c&&x>=.2;q.style.opacity=on?1:0;if(on){const p=pop((x-.2)/.38);q.style.transform=`scale(${.55+.45*p}) rotate(${(i%2?1.6:-1.8)*p}deg)`}});
  // image figée : couleurs qui tombent, petit choc
- const k=c<0?0:cl(x/.12);$('#bg').style.filter=`saturate(${1-.62*k}) brightness(${1+.06*k})`;
+ const k=c<0?0:cl(x/.12);$('#bg').style.filter=`saturate(${1-.7*k}) brightness(${1+.06*k})`;
  const hit=c<0?0:1-ease(x/.35);$('#bg').style.transform=`scale(${1.01+.05*(c<0?0:cl(x/1.5))+.05*hit})`;
  const pp=pop(x/.35);$('#pause').style.opacity=c<0?0:cl(x/.08)*(1-cl((x-.75)/.2));$('#pause').style.transform=`scale(${.5+.5*pp})`;
  // téléphone : vibre par salves, comme une vraie sonnerie

@@ -41,6 +41,7 @@
   {"t": 12.5, "sound": "vraie tondeuse", "url": "https://cdn.freesound.org/previews/138/138156_70706-hq.mp3", "page": "https://freesound.org/s/138156", "in": 13.5, "cut": 1.5, "db": -9, "why": "la coupe avance"},
   {"t": 13, "sound": "notify/lift", "pitch": "F5", "db": -7, "duck": 3, "why": "réservation"},
   {"t": 14, "sound": "whoosh/soft", "align": "peak", "db": -5, "why": "client suivant"},
+  {"t": 14.4, "sound": "cloth/flag", "db": -6, "why": "la cape s'envole"},
   {"t": 14.25, "sound": "notify/lift", "pitch": "A5", "db": -7, "duck": 3, "why": "réservation"},
   {"t": 16.1, "sound": "whoosh/soft", "align": "peak", "seed": 4, "db": -8, "why": "le vert monte"},
   {"t": 16.3, "sound": "slam/title", "db": -10, "duck": 3, "why": "logo"},
