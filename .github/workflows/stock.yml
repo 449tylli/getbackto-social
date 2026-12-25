@@ -5,10 +5,10 @@ on:
     inputs:
       mode:
         type: choice
-        options: [search, sounds, fetch]
+        options: [search, sounds, music, fetch]
         default: search
       query:
-        description: "search ou sounds : mots séparés par | — fetch : numéros séparés par des virgules"
+        description: "search, sounds ou music : mots séparés par | — fetch : numéros séparés par des virgules"
         required: true
 
 permissions:

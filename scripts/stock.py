@@ -2,6 +2,8 @@
 """Cherche des vidéos libres de droits sur Pixabay.
   MODE=search QUERY="nail salon|barber"  -> liste + planche d'aperçus dans out/
   MODE=sounds QUERY="scissors|salon ambience" -> sons sur Openverse, domaine public (CC0) seulement
+  MODE=music  QUERY="funk|disco"          -> vraies musiques d'artistes sur Openverse (https://github.com/WordPress/openverse) :
+                                            CC0, domaine public ou CC BY (usage commercial permis ; CC BY = citer l'artiste)
   MODE=fetch  QUERY="123,456"            -> télécharge ces vidéos dans out/
 Les clips bruts ne vont jamais dans le dépôt : seulement la vidéo montée."""
 import io, json, os, pathlib, sys
@@ -10,7 +12,7 @@ from PIL import Image, ImageDraw
 
 KEY, MODE, QUERY = os.environ.get("PIXABAY_API_KEY", ""), os.environ.get("MODE", "search"), os.environ["QUERY"]
 OUT = pathlib.Path("out"); OUT.mkdir(exist_ok=True)
-if not KEY and MODE != "sounds":
+if not KEY and MODE not in ("sounds", "music"):
     sys.exit("Secret PIXABAY_API_KEY absent.")
 
 
@@ -36,6 +38,16 @@ if MODE == "sounds":
         for h in r.json()["results"]:
             print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round((h.get("duration") or 0) / 1000, 1), "license": h["license"],
                               "by": h.get("creator"), "page": h["foreign_landing_url"], "url": h["url"]}, ensure_ascii=False))
+elif MODE == "music":
+    for q in [x.strip() for x in QUERY.split("|") if x.strip()][:8]:
+        r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm,by", "category": "music", "source": "jamendo", "page_size": 20}, timeout=60,
+                         headers={"User-Agent": "getbackto-social (https://getbackto.eu)"})
+        if r.status_code != 200:
+            sys.exit(f"Openverse a répondu {r.status_code} : {r.text[:200]}")
+        for h in r.json()["results"]:
+            print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round((h.get("duration") or 0) / 1000), "license": f"{h['license']} {h.get('license_version')}",
+                              "by": h.get("creator"), "genres": h.get("genres"), "tags": [t["name"] for t in (h.get("tags") or [])][:8], "page": h["foreign_landing_url"],
+                              "url": h["url"], "credit": h.get("attribution")}, ensure_ascii=False))
 elif MODE == "search":
     found, tiles = [], []
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
