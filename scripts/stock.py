@@ -40,7 +40,7 @@ if MODE == "sounds":
                               "by": h.get("creator"), "page": h["foreign_landing_url"], "url": h["url"]}, ensure_ascii=False))
 elif MODE == "music":
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:8]:
-        r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm,by", "category": "music", "source": "jamendo", "page_size": 20}, timeout=60,
+        r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm,by", "category": "music", "source": os.environ.get("SOURCE") or "jamendo,freesound", "page_size": 20}, timeout=60,
                          headers={"User-Agent": "getbackto-social (https://getbackto.eu)"})
         if r.status_code != 200:
             sys.exit(f"Openverse a répondu {r.status_code} : {r.text[:200]}")
