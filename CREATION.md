@@ -39,6 +39,7 @@ Installation :
 - **Images claires et lumineuses.** Pas de vidéo sombre : le 002 est la référence pour le rythme et le montage, pas pour la lumière.
 - Rendu humain et simple, jamais « trop IA » ni « luxe » retouché. Fond crème ou vert, emojis Google (Noto) dans les visuels. Vert exact #103B38.
 - Beaux ongles et nail art, personnes au look naturel. Transitions fluides, musique dynamique.
+- **Téléphone à l'écran : toujours un style iPhone (iOS) moderne** : cadre fin, îlot en haut, barre d'état, écran d'appel à boutons ronds, écran verrouillé avec fond d'écran, notifications en verre dépoli. Jamais un simple rectangle avec du texte. Modèle : `#phone` dans `studio/004-four-calls.html`. Pas de logo Apple.
 - Cible n° 1 : les nail artists à Malte. Ensuite barbiers, salons, massage, lash et brow, tatoueurs.
 - Toujours une idée nouvelle, et de préférence quelque chose d'utile à apprendre pour le pro.
 - Contenus sans visage de l'équipe : ne jamais demander à Lucas de se filmer. Pas de prénom ni de signature.

@@ -1,37 +1,46 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
-<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE4;font-family:Inter,'Noto Color Emoji';color:#0A2C2A;position:relative}
-#top{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;background:#103B38}
-#bg{width:1080px;height:1180px;display:block;transform-origin:50% 45%}
-#pause{position:absolute;left:50%;top:480px;width:210px;height:210px;margin-left:-105px;border-radius:50%;background:#F2EFE4;display:flex;gap:26px;align-items:center;justify-content:center;opacity:0;box-shadow:0 20px 50px rgba(10,44,42,.35)}
+body{width:1080px;height:1920px;overflow:hidden;background:#103B38;font-family:Inter,'Noto Color Emoji';color:#0A2C2A;position:relative}
+#top{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#103B38}
+#bg{width:1080px;height:1920px;display:block;transform-origin:50% 45%}
+#pause{position:absolute;left:50%;top:560px;width:210px;height:210px;margin-left:-105px;border-radius:50%;background:#F2EFE4;display:flex;gap:26px;align-items:center;justify-content:center;opacity:0;box-shadow:0 20px 50px rgba(10,44,42,.35)}
 #pause i{width:34px;height:92px;border-radius:10px;background:#103B38}
-/* le téléphone monte du bas de l'écran */
-#phone{position:absolute;left:90px;top:1262px;width:900px;height:900px;border-radius:92px;background:#0A2C2A;padding:20px;box-shadow:0 -14px 60px rgba(16,59,56,.25);transform-origin:50% 60%}
-#scr{position:relative;width:100%;height:100%;border-radius:74px;background:#fff;overflow:hidden}
-#scr:before{content:"";position:absolute;left:50%;top:20px;width:190px;height:44px;margin-left:-95px;border-radius:22px;background:#0A2C2A;z-index:5}
-#clock{position:absolute;left:0;right:0;top:92px;text-align:center;font:900 190px/1 'Inter Tight';letter-spacing:-.04em;color:#103B38;font-variant-numeric:tabular-nums}
-#call{position:absolute;inset:0;background:#103B38;color:#F2EFE4;padding:84px 48px 0;opacity:0}
-#call .a{display:flex;align-items:center;gap:32px}#call .av{width:132px;height:132px;border-radius:50%;background:#F2EFE4;display:grid;place-items:center;font-size:74px}
-#call .n{font:700 52px/1.2 Inter;white-space:nowrap}#call .s{font:500 38px/1.3 Inter;color:#D9E3DA}
-#call .r{margin-left:auto;font:900 92px/1 'Inter Tight';color:#E3F57A;letter-spacing:-.04em}#call .r small{font-size:52px;opacity:.75}
-#call .b{display:flex;gap:28px;margin-top:40px}#call .b span{flex:1;height:112px;border-radius:56px;display:grid;place-items:center;font:700 44px Inter;color:#fff;background:#B3362B}#call .b span+span{background:#167A42}
-.nt{position:absolute;left:24px;right:24px;height:158px;border-radius:44px;background:#F2EFE4;display:flex;align-items:center;gap:28px;padding:0 30px;opacity:0}
-.nt svg{width:98px;height:98px;flex:none}.nt b{display:block;font:700 42px/1.2 Inter,'Noto Color Emoji'}.nt span{font:500 37px/1.3 Inter;color:#35504A;white-space:nowrap}
+/* téléphone façon iOS : cadre fin, îlot, fond d'écran, verre dépoli */
+#phone{position:absolute;left:100px;top:1050px;width:880px;height:1860px;border-radius:142px;background:linear-gradient(100deg,#8d8f92,#e6e7e9 6%,#7b7d80 12%,#55575a 50%,#7b7d80 88%,#e6e7e9 94%,#8d8f92);padding:7px;box-shadow:0 0 110px rgba(0,0,0,.45);transform-origin:50% 30%}
+#bez{width:100%;height:100%;border-radius:136px;background:#050606;padding:17px}
+#scr{position:relative;width:100%;height:100%;border-radius:119px;overflow:hidden;color:#fff;letter-spacing:-.02em;
+ background:radial-gradient(700px 620px at 12% 4%,#6fb3a2 0,transparent 70%),radial-gradient(760px 640px at 96% 16%,#f0b48c 0,transparent 68%),radial-gradient(900px 760px at 40% 46%,#2c7c72 0,transparent 72%),#0f3f3b}
+#isl{position:absolute;left:50%;top:24px;width:236px;height:68px;margin-left:-118px;border-radius:34px;background:#000;z-index:9}
+#sb{position:absolute;right:62px;top:38px;display:flex;gap:12px;align-items:center;z-index:9}#sb svg{height:32px;display:block}
+#sbt{position:absolute;left:84px;top:33px;font:600 38px/1.1 Inter;z-index:9}
+#lock{position:absolute;left:0;right:0;top:116px;text-align:center;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+#lock .d{font:600 38px/1.2 Inter}#clock{font:600 186px/1 Inter;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-top:2px}
+#call{position:absolute;inset:0;opacity:0;text-align:center;padding-top:128px;background:radial-gradient(760px 640px at 20% 8%,#4d5f63 0,transparent 72%),radial-gradient(760px 700px at 90% 30%,#6a564c 0,transparent 70%),#22282b}
+#call .s{font:400 40px/1.2 Inter;color:rgba(255,255,255,.72)}#call .n{font:600 76px/1.15 Inter;letter-spacing:-.035em;margin-top:6px;white-space:nowrap}
+#call .b{display:flex;justify-content:space-between;padding:0 118px;margin-top:52px}#call .b div{width:172px;font:400 34px/1 Inter;color:rgba(255,255,255,.92)}
+#call .b i{display:grid;place-items:center;width:172px;height:172px;border-radius:50%;margin-bottom:22px;background:#FF3B30}#call .b div+div i{background:#34C759}#call .b svg{width:86px;height:86px}#call .b div:first-child svg{transform:rotate(135deg)}
+.nt{position:absolute;left:26px;right:26px;height:150px;border-radius:46px;background:rgba(246,250,249,.80);color:#0c1413;display:flex;align-items:center;gap:24px;padding:0 30px 0 26px;opacity:0;letter-spacing:-.015em;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.nt svg{width:92px;height:92px;flex:none}.nt div{flex:1}.nt b{display:flex;justify-content:space-between;font:600 37px/1.25 Inter,'Noto Color Emoji'}.nt b em{font:400 31px/1.5 Inter;color:rgba(12,20,19,.55)}.nt span{font:400 35.5px/1.3 Inter;white-space:nowrap}
+.k{position:absolute;right:70px;bottom:1085px;background:#E3F57A;color:#0A2C2A;font:700 46px/1 Inter;padding:20px 28px;border-radius:50px;opacity:0;font-variant-numeric:tabular-nums}
 /* titres : étiquettes à cheval sur les deux moitiés */
-.h{position:absolute;left:60px;bottom:680px;display:flex;flex-direction:column;align-items:flex-start;opacity:0}
+.h{position:absolute;left:60px;bottom:905px;display:flex;flex-direction:column;align-items:flex-start;opacity:0}
 .h span{background:#F2EFE4;color:#103B38;font:900 112px/1 'Inter Tight';letter-spacing:-.04em;word-spacing:.06em;padding:16px 34px 24px;border-radius:26px;white-space:nowrap;margin-top:-8px;transform-origin:0 100%}
+.h span.t{font:700 50px/1 Inter;letter-spacing:0;padding:18px 28px;margin:0 0 22px;border-radius:60px;background:#fff;font-variant-numeric:tabular-nums}
 .h span.g{background:#103B38;color:#E3F57A}
-.q{position:absolute;left:60px;bottom:690px;background:#fff;border-radius:52px 52px 52px 14px;padding:34px 46px 40px;font:700 78px/1.1 Inter,'Noto Color Emoji';letter-spacing:-.02em;color:#0A2C2A;white-space:nowrap;opacity:0;transform-origin:0 100%;box-shadow:0 24px 60px rgba(10,44,42,.3)}
+.q{position:absolute;left:60px;bottom:905px;background:#fff;border-radius:52px 52px 52px 14px;padding:34px 46px 40px;font:700 78px/1.1 Inter,'Noto Color Emoji';letter-spacing:-.02em;color:#0A2C2A;white-space:nowrap;opacity:0;transform-origin:0 100%;box-shadow:0 24px 60px rgba(10,44,42,.3)}
 #end{position:absolute;inset:0;background:#103B38;color:#F2EFE4;padding:0 70px 200px;display:flex;flex-direction:column;justify-content:center;transform:translateY(100%)}
 .wm{font:900 200px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none}
 #end p{font:700 62px/1.28 Inter;margin-top:56px}.url{margin-top:56px;align-self:flex-start;background:#E3F57A;color:#0A2C2A;border-radius:36px;padding:32px 52px;font:700 64px Inter}
-body.cover .h span{font-size:98px}body.cover .h{bottom:720px;left:130px}
+body.cover .h span{font-size:98px}body.cover .h span.t{font-size:50px}body.cover .h{bottom:905px!important;left:130px}
 </style>
 <div id="top"><img id="bg"><div id="pause"><i></i><i></i></div></div>
-<div id="phone"><div id="scr"><div id="clock"></div><div id="nts"></div>
-<div id="call"><div class="a"><div class="av">📞</div><div><div class="n">Unknown</div><div class="s">Incoming call…</div></div><div class="r"></div></div><div class="b"><span>Decline</span><span>Answer</span></div></div></div></div>
+<div id="phone"><div id="bez"><div id="scr">
+<div id="lock"><div class="d">Wednesday 30 December</div><div id="clock"></div></div><div id="nts"></div>
+<div id="call"><div class="s">incoming call</div><div class="n"></div><div class="b"><div><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.5 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.4 0 .8-.2 1z"/></svg></i>Decline</div><div><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.5 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.4 0 .8-.2 1z"/></svg></i>Accept</div></div></div>
+<div id="isl"></div><div id="sbt"></div><div id="sb"><svg viewBox="0 0 38 24" fill="#fff"><rect y="15" width="6.500" height="9" rx="2"/><rect x="10" y="10.500" width="6.500" height="13.500" rx="2"/><rect x="20" y="5.500" width="6.500" height="18.500" rx="2"/><rect x="30" width="6.500" height="24" rx="2"/></svg><svg viewBox="0 0 34 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M3 9.500a20 20 0 0 1 28 0M9 15.500a11.500 11.500 0 0 1 16 0"/><circle cx="17" cy="21" r="1.400" fill="#fff"/></svg><svg viewBox="0 0 54 24"><rect x="1.200" y="1.200" width="46" height="21.600" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.200"/><rect x="4.500" y="4.500" width="34" height="15" rx="4" fill="#fff"/><path d="M50.500 8.500v7c2-.8 2.800-2 2.800-3.500s-.8-2.700-2.800-3.500z" fill="#fff" opacity=".6"/></svg></div>
+</div></div></div><div class="k"></div>
 <div id="hs"></div>
 <div id="end"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div>
 <p>Your own booking page.<br>Free during our pilot in Malta,<br>for at least 30 days.</p><div class="url">getbackto.eu</div></div>
@@ -40,27 +49,29 @@ body.cover .h span{font-size:98px}body.cover .h{bottom:720px;left:130px}
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const pop=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9)},ease=x=>1-Math.pow(1-cl(x),4);
 const CALLS=[[1.5,3,'“You open today?”'],[4,5.5,'“How much for a fade?”'],[6,7.5,'“Got anything at 5?”'],[8,9.5,'“Me again. 5:30?”']];
-const HEADS=[[0,1.5,'One haircut.','Four phone calls.'],[9.5,11,'Half a haircut.','Next client’s here.'],[11,14,'They book online.','You keep cutting.'],[14,16,'On time.','Next, please.']];
-const CLOCK=[[0,'11:42'],[3,'11:45'],[5.5,'11:51'],[7.5,'11:56'],[9.5,'12:03'],[11,'11:42']];
-const NOTES=[[11.75,'Luke · Skin fade · Sat 2 Jan, 10:30'],[13,'Jake · Beard trim · Tue 5 Jan, 17:00'],[14.25,'Karl · Haircut · Wed 6 Jan, 17:30']];
-$('#hs').innerHTML=HEADS.map(h=>`<div class="h"><span>${h[2]}</span><span class="g">${h[3]}</span></div>`).join('')+CALLS.map(c=>`<div class="q">${c[2]}</div>`).join('');
-$('#nts').innerHTML=NOTES.map(n=>`<div class="nt"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#103B38"/><g transform="translate(9 7) scale(.86)" color="#F2EFE4"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="14"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></g></svg><div><b>📅 New booking</b><span>${n[1]}</span></div></div>`).join('');
+const HEADS=[[0,1.5,'One haircut.','Four phone calls.','11:42'],[9.5,11,'Half a haircut.','Next client’s here.','12:03'],[11,14,'They book online.','You keep cutting.'],[14,16,'On time.','Next, please.']];
+const CLOCK=[[0,'11:42'],[3.2,'11:47'],[5.7,'11:51'],[7.7,'11:56'],[9.7,'11:42']];
+const NOTES=[[11.75,'Luke · Skin fade · Sat 2 Jan, 10:30'],[12.5,'Jake · Beard trim · Tue 5 Jan, 17:00'],[13.25,'Karl · Haircut · Wed 6 Jan, 17:30']];
+$('#hs').innerHTML=HEADS.map(h=>`<div class="h" style="bottom:${[1240,410,905,410][HEADS.indexOf(h)]}px">${h[4]?`<span class="t">🕛 ${h[4]}</span>`:""}<span>${h[2]}</span><span class="g">${h[3]}</span></div>`).join('')+CALLS.map(c=>`<div class="q">${c[2]}</div>`).join('');
+$('#nts').innerHTML=NOTES.map(n=>`<div class="nt"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#103B38"/><g transform="translate(9 7) scale(.86)" color="#F2EFE4"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="14"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></g></svg><div><b>📅 New booking<em>now</em></b><span>${n[1]}</span></div></div>`).join('');
 const HE=[...document.querySelectorAll('.h')],QE=[...document.querySelectorAll('.q')],NE=[...document.querySelectorAll('.nt')];
 function seek(t){
  t+=1e-4;const c=CALLS.findIndex(k=>t>=k[0]&&t<k[1]),x=c<0?0:t-CALLS[c][0];
- HE.forEach((h,i)=>{const [a,b]=HEADS[i],on=t>=a&&t<b;h.style.opacity=on?1:0;if(on)[...h.children].forEach((s,k)=>{const d=i==0?(k?.0:0):k*.3,p=i==0?1:pop((t-a-d)/.4);s.style.opacity=i==0||t-a>=d?1:0;s.style.transform=`translateY(${(1-p)*60}px) rotate(${k?-1.6:0}deg)`})});
+ HE.forEach((h,i)=>{const [a,b]=HEADS[i],on=t>=a&&t<b;h.style.opacity=on?1:0;if(on)[...h.children].forEach((s,k)=>{const g=s.className=='g',d=i==0?0:g*.3,p=i==0?1:pop((t-a-d)/.4);s.style.opacity=i==0||t-a>=d?1:0;s.style.transform=`translateY(${(1-p)*60}px) rotate(${g?-1.6:0}deg)`})});
  QE.forEach((q,i)=>{const on=i==c&&x>=.2;q.style.opacity=on?1:0;if(on){const p=pop((x-.2)/.38);q.style.transform=`scale(${.55+.45*p}) rotate(${(i%2?1.6:-1.8)*p}deg)`}});
  // image figée : couleurs qui tombent, petit choc
- const k=c<0?0:cl(x/.12);$('#bg').style.filter=`saturate(${1-.7*k}) brightness(${1+.06*k})`;
- const hit=c<0?0:1-ease(x/.35);$('#bg').style.transform=`scale(${1.01+.05*(c<0?0:cl(x/1.5))+.05*hit})`;
+ const k=c<0?0:cl(x/.12);const UP=[...CALLS.map(z=>[z[0]-.1,z[1]-.12]),[11.4,13.95]];let up=0,late=0;UP.forEach((u,i)=>{const v=Math.min(ease((t-u[0])/.3),1-Math.pow(cl((t-u[1])/.22),2));if(t>=u[0]&&v>up){up=v;late=i==4}});
+ $('#bg').style.filter=`blur(${up*(late?5:9)}px) saturate(${1-.45*k})`;
+ const hit=c<0?0:1-ease(x/.35);$('#bg').style.transform=`scale(${1.01+.025*up+.05*(c<0?0:cl(x/1.5))+.05*hit})`;
  const pp=pop(x/.35);$('#pause').style.opacity=c<0?0:cl(x/.08)*(1-cl((x-.75)/.2));$('#pause').style.transform=`scale(${.5+.5*pp})`;
  // téléphone : vibre par salves, comme une vraie sonnerie
  const buzz=c>=0&&(x%.75)<.55?1:0,amp=buzz*(9+c*2.5);
- $('#phone').style.transform=`translate(${Math.sin(t*150)*amp}px,${Math.cos(t*131)*amp*.4-(c<0?0:26*pp)}px) rotate(${Math.sin(t*120)*amp*.09}deg)`;
- $('#call').style.opacity=c<0?0:1;if(c>=0){$('#call .r').innerHTML=`${c+1}<small>/4</small>`;$('#call .n').textContent=c==3?'Unknown, again':'Unknown number'}
- let ck='';CLOCK.forEach(z=>{if(t>=z[0])ck=z[1]});$('#clock').textContent=ck;$('#clock').style.opacity=t>=11.75?0:1;
+ $('#phone').style.transform=`translate(${Math.sin(t*150)*amp}px,${Math.cos(t*131)*amp*.4+(1-up)*1000}px) rotate(${Math.sin(t*120)*amp*.09}deg)`;
+ const cc=c>=0?c:CALLS.findIndex(z=>t>=z[0]-.1&&t<z[1]+.12);$('#call').style.opacity=t<9.7?1:0;if(cc>=0){$('#call .n').textContent=cc==3?'Unknown, again':'Unknown number';$('#call .b div+div i').style.transform=`scale(${1+.05*Math.sin(t*14)})`}
+ $('.k').style.opacity=c>=0&&x>=.2?1:0;$('.k').textContent=c<0?'':`${c+1} / 4`;$('.k').style.transform=`scale(${.6+.4*pop((x-.2)/.38)})`
+ let ck='';CLOCK.forEach(z=>{if(t>=z[0])ck=z[1]});$('#clock').textContent=ck;$('#sbt').textContent=t<9.7?ck:'';
  // réservations : elles arrivent sans rien arrêter
- NE.forEach((n,i)=>{const a=NOTES[i][0];if(t<a){n.style.opacity=0;return}const p=ease((t-a)/.4);let y=84;for(let j=i+1;j<3;j++)y+=176*ease((t-NOTES[j][0])/.4);n.style.opacity=cl((t-a)/.12);n.style.top=y+'px';n.style.transform=`translateY(${(1-p)*-70}px) scale(${.92+.08*p})`});
+ NE.forEach((n,i)=>{const a=NOTES[i][0];if(t<a){n.style.opacity=0;return}const p=ease((t-a)/.4);let y=386;for(let j=i+1;j<3;j++)y+=164*ease((t-NOTES[j][0])/.4);n.style.opacity=cl((t-a)/.12);n.style.top=y+'px';n.style.transform=`translateY(${(1-p)*-70}px) scale(${.92+.08*p})`});
  const e=t-16;$('#end').style.transform=`translateY(${e<0?100:(1-ease(e/.6))*100}%)`;$('.wm svg').style.transform=`rotate(${300*(1-ease((e-.1)/.9))}deg)`;
  [['#end p',.3],['.url',.6]].forEach(([q,d])=>{const p=pop((e-d)/.45),z=$(q);z.style.opacity=e>d?1:0;z.style.transform=`translateY(${(1-p)*50}px)`});
 }

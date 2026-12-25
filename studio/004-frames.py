@@ -3,18 +3,18 @@ La coupe avance quand le téléphone se tait ; à chaque sonnerie, l'image se fi
 import pathlib, shutil, sys
 import cv2, numpy as np
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
-W, H = 1080, 1180
+W, H = 1080, 1920  # plein écran
 # id, début, fin du mouvement, fin du plan (figé entre les deux), départ dans le clip, vitesse, centre x (0-1), haut du cadre (pixels), largeur gardée au début et à la fin (1 = maximum)
 CUTS = [
- (7426668, 0, 1.5, 3, .2, 1.2, .5, 600, 1, 1),
- (7426314, 3, 4, 5.5, 4.6, 1.3, .635, 0, 1, 1),
- (7426300, 5.5, 6, 7.5, 1.4, 1.2, .62, 0, 1, 1),
- (7426422, 7.5, 8, 9.5, 5.2, 1.2, .64, 0, 1, 1),
- (7426710, 9.5, 11, 11, 3.6, 1, .56, 400, 1, .8),
- (7426678, 11, 12.5, 12.5, 5, 1.2, .66, 0, 1, 1),
- (7426681, 12.5, 14, 14, 1, 1.2, .5, 190, 1, 1),
- (7426302, 14, 15, 15, 1.15, 1.1, .42, 90, .88, .88),
- (7426674, 15, 16, 16, 6.2, 1.2, .5, 190, 1, 1)]
+ (7426668, 0, 1.5, 3, .2, 1.2, .5, 0, 1, 1),
+ (7426677, 3, 4, 5.5, 3, 1.2, .5, 0, 1, 1),
+ (7426300, 5.5, 6, 7.5, 1.4, 1.2, .63, 0, 1, 1),
+ (7426681, 7.5, 8, 9.5, 1, 1.2, .5, 270, .86, .86),
+ (7426710, 9.5, 11, 11, 3.6, 1, .56, 0, .95, .78),
+ (7426669, 11, 12.5, 12.5, 7, 1.2, .9, 90, .84, .84),
+ (7426668, 12.5, 14, 14, 7, 1.2, .5, 0, 1, 1),
+ (7426302, 14, 15, 15, 1.15, 1.1, .42, 90, .9, .9),
+ (7426674, 15, 16, 16, 5.2, 1.2, .6, 35, .68, .68)]
 LUT = np.array([255 * min(1, (v / 255) ** (1 / 1.13) * 1.02) for v in range(256)])  # un peu plus de lumière
 
 f = lambda s: round(s * 30)
