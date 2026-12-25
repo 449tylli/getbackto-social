@@ -23,7 +23,6 @@ body{width:1080px;height:1920px;overflow:hidden;background:#103B38;font-family:I
 #call .b i{display:grid;place-items:center;width:172px;height:172px;border-radius:50%;margin-bottom:22px;background:#FF3B30}#call .b div+div i{background:#34C759}#call .b svg{width:86px;height:86px}#call .b div:first-child svg{transform:rotate(135deg)}
 .nt{position:absolute;left:26px;right:26px;height:150px;border-radius:46px;background:rgba(246,250,249,.80);color:#0c1413;display:flex;align-items:center;gap:24px;padding:0 30px 0 26px;opacity:0;letter-spacing:-.015em;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 .nt svg{width:92px;height:92px;flex:none}.nt div{flex:1}.nt b{display:flex;justify-content:space-between;font:600 37px/1.25 Inter,'Noto Color Emoji'}.nt b em{font:400 31px/1.5 Inter;color:rgba(12,20,19,.55)}.nt span{font:400 35.5px/1.3 Inter;white-space:nowrap}
-.k{position:absolute;right:70px;bottom:1085px;background:#E3F57A;color:#0A2C2A;font:700 46px/1 Inter;padding:20px 28px;border-radius:50px;opacity:0;font-variant-numeric:tabular-nums}
 /* titres : étiquettes à cheval sur les deux moitiés */
 .h{position:absolute;left:60px;bottom:905px;display:flex;flex-direction:column;align-items:flex-start;opacity:0}
 .h span{background:#F2EFE4;color:#103B38;font:900 112px/1 'Inter Tight';letter-spacing:-.04em;word-spacing:.06em;padding:16px 34px 24px;border-radius:26px;white-space:nowrap;margin-top:-8px;transform-origin:0 100%}
@@ -40,7 +39,7 @@ body.cover .h span{font-size:98px}body.cover .h span.t{font-size:50px}body.cover
 <div id="lock"><div class="d">Wednesday 30 December</div><div id="clock"></div></div><div id="nts"></div>
 <div id="call"><div class="s">incoming call</div><div class="n"></div><div class="b"><div><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.5 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.4 0 .8-.2 1z"/></svg></i>Decline</div><div><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.5 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.4 0 .8-.2 1z"/></svg></i>Accept</div></div></div>
 <div id="isl"></div><div id="sbt"></div><div id="sb"><svg viewBox="0 0 38 24" fill="#fff"><rect y="15" width="6.500" height="9" rx="2"/><rect x="10" y="10.500" width="6.500" height="13.500" rx="2"/><rect x="20" y="5.500" width="6.500" height="18.500" rx="2"/><rect x="30" width="6.500" height="24" rx="2"/></svg><svg viewBox="0 0 34 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M3 9.500a20 20 0 0 1 28 0M9 15.500a11.500 11.500 0 0 1 16 0"/><circle cx="17" cy="21" r="1.400" fill="#fff"/></svg><svg viewBox="0 0 54 24"><rect x="1.200" y="1.200" width="46" height="21.600" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.200"/><rect x="4.500" y="4.500" width="34" height="15" rx="4" fill="#fff"/><path d="M50.500 8.500v7c2-.8 2.800-2 2.800-3.500s-.8-2.700-2.800-3.500z" fill="#fff" opacity=".6"/></svg></div>
-</div></div></div><div class="k"></div>
+</div></div></div>
 <div id="hs"></div>
 <div id="end"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div>
 <p>Your own booking page.<br>Free during our pilot in Malta,<br>for at least 30 days.</p><div class="url">getbackto.eu</div></div>
@@ -68,7 +67,6 @@ function seek(t){
  const buzz=c>=0&&(x%.75)<.55?1:0,amp=buzz*(9+c*2.5);
  $('#phone').style.transform=`translate(${Math.sin(t*150)*amp}px,${Math.cos(t*131)*amp*.4+(1-up)*1000}px) rotate(${Math.sin(t*120)*amp*.09}deg)`;
  const cc=c>=0?c:CALLS.findIndex(z=>t>=z[0]-.1&&t<z[1]+.12);$('#call').style.opacity=t<9.7?1:0;if(cc>=0){$('#call .n').textContent=cc==3?'Unknown, again':'Unknown number';$('#call .b div+div i').style.transform=`scale(${1+.05*Math.sin(t*14)})`}
- $('.k').style.opacity=c>=0&&x>=.2?1:0;$('.k').textContent=c<0?'':`${c+1} / 4`;$('.k').style.transform=`scale(${.6+.4*pop((x-.2)/.38)})`
  let ck='';CLOCK.forEach(z=>{if(t>=z[0])ck=z[1]});$('#clock').textContent=ck;$('#sbt').textContent=t<9.7?ck:'';
  // réservations : elles arrivent sans rien arrêter
  NE.forEach((n,i)=>{const a=NOTES[i][0];if(t<a){n.style.opacity=0;return}const p=ease((t-a)/.4);let y=386;for(let j=i+1;j<3;j++)y+=164*ease((t-NOTES[j][0])/.4);n.style.opacity=cl((t-a)/.12);n.style.top=y+'px';n.style.transform=`translateY(${(1-p)*-70}px) scale(${.92+.08*p})`});
