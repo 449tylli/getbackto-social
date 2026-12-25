@@ -39,15 +39,18 @@ if MODE == "sounds":
             print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round((h.get("duration") or 0) / 1000, 1), "license": h["license"],
                               "by": h.get("creator"), "page": h["foreign_landing_url"], "url": h["url"]}, ensure_ascii=False))
 elif MODE == "music":
+    # Jamendo : chansons entières. Freesound : boucles et morceaux courts (Openverse ne les classe pas en « musique »).
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:8]:
-        r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm,by", "category": "music", "source": os.environ.get("SOURCE") or "jamendo,freesound", "page_size": 20}, timeout=60,
-                         headers={"User-Agent": "getbackto-social (https://getbackto.eu)"})
-        if r.status_code != 200:
-            sys.exit(f"Openverse a répondu {r.status_code} : {r.text[:200]}")
-        for h in r.json()["results"]:
-            print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round((h.get("duration") or 0) / 1000), "license": f"{h['license']} {h.get('license_version')}",
-                              "by": h.get("creator"), "genres": h.get("genres"), "tags": [t["name"] for t in (h.get("tags") or [])][:8], "page": h["foreign_landing_url"],
-                              "url": h["url"], "credit": h.get("attribution")}, ensure_ascii=False))
+        for extra in ({"source": "jamendo", "category": "music"}, {"source": "freesound"}):
+            r = requests.get("https://api.openverse.org/v1/audio/", params={"q": q, "license": "cc0,pdm,by", "page_size": 20, **extra}, timeout=60,
+                             headers={"User-Agent": "getbackto-social (https://getbackto.eu)"})
+            if r.status_code != 200:
+                sys.exit(f"Openverse a répondu {r.status_code} : {r.text[:200]}")
+            for h in r.json()["results"]:
+                if (h.get("duration") or 0) < 7000: continue
+                print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round(h["duration"] / 1000), "license": f"{h['license']} {h.get('license_version')}",
+                                  "by": h.get("creator"), "genres": h.get("genres"), "tags": [t["name"] for t in (h.get("tags") or [])][:8], "page": h["foreign_landing_url"],
+                                  "url": h["url"], "credit": h.get("attribution")}, ensure_ascii=False))
 elif MODE == "search":
     found, tiles = [], []
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
