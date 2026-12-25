@@ -23,7 +23,7 @@ def api(**p):
 
 def line(h):
     m = h["videos"]["medium"]
-    return {"id": h["id"], "s": h["duration"], "size": f"{m['width']}x{m['height']}", "tags": h["tags"], "by": h["user"], "page": h["pageURL"],
+    return {"id": h["id"], "s": h["duration"], "size": f"{m['width']}x{m['height']}", "tags": h["tags"], "by": h["user"], "page": h["pageURL"], "thumb": h["videos"]["medium"].get("thumbnail"),
             "url": (h["videos"]["large"]["url"] or m["url"])}
 
 
@@ -39,7 +39,7 @@ if MODE == "sounds":
 elif MODE == "search":
     found, tiles = [], []
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
-        for h in api(q=q, per_page=8, video_type="film"):
+        for h in api(q=q, per_page=int(os.environ.get("PER_PAGE") or 40), video_type="film"):
             if any(f["id"] == h["id"] for f in found):
                 continue
             found.append({"q": q, **line(h)}); print(json.dumps(found[-1], ensure_ascii=False))
