@@ -4,24 +4,26 @@
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE4;font-family:Inter,'Noto Color Emoji';color:#0A2C2A;position:relative;--b:.46875s}
 /* le cadre vidéo */
-#win{position:absolute;left:60px;top:640px;width:960px;height:880px;border-radius:64px;overflow:hidden;background:#103B38;box-shadow:0 30px 70px rgba(16,59,56,.22)}
+#win{position:absolute;inset:0;overflow:hidden;background:#103B38}
 #bg{width:100%;height:100%;object-fit:cover;display:block}
 #vhs{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(242,239,228,.22) 0 5px,transparent 5px 14px);display:grid;place-items:center}
 #vhs svg{width:330px;filter:drop-shadow(0 10px 30px rgba(10,44,42,.6))}
 /* heure + progression */
-#clock{position:absolute;left:60px;top:228px;height:92px;padding:0 34px;border-radius:46px;background:#103B38;color:#E3F57A;font:700 50px/92px Inter;font-variant-numeric:tabular-nums;white-space:nowrap}
-#dots{position:absolute;right:60px;top:259px;display:flex;gap:14px}#dots i{width:62px;height:30px;border-radius:15px;background:#D9D4C2;overflow:hidden}#dots i b{display:block;height:100%;width:0;background:#103B38;border-radius:15px}
-h1{position:absolute;left:60px;right:40px;top:360px;font:900 176px/.94 'Inter Tight';letter-spacing:-.04em;word-spacing:.07em;color:#103B38;opacity:0;white-space:nowrap}
+#clock{position:absolute;left:60px;top:236px;height:92px;padding:0 34px;border-radius:46px;background:#103B38;color:#E3F57A;font:700 50px/92px Inter;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{position:absolute;right:60px;top:259px;display:flex;gap:14px}#dots i{width:62px;height:30px;border-radius:15px;background:rgba(16,59,56,.75);overflow:hidden}#dots i b{display:block;height:100%;width:0;background:#E3F57A;border-radius:15px}
+h1{position:absolute;left:60px;right:40px;bottom:572px;background:#F2EFE4;border-radius:40px;padding:22px 40px 38px;box-shadow:0 20px 50px rgba(10,44,42,.2);font:900 160px/.96 'Inter Tight';letter-spacing:-.04em;word-spacing:.07em;color:#103B38;opacity:0;white-space:nowrap}
 h1 small{font:inherit;color:#4F6158;opacity:.55;margin-right:.18em}
-.q{position:absolute;left:100px;top:1420px;white-space:nowrap;background:#fff;border-radius:44px 44px 44px 12px;padding:36px 48px;font:700 58px/1.22 Inter,'Noto Color Emoji';opacity:0;box-shadow:0 24px 60px rgba(16,59,56,.28);transform-origin:0 100%}
-#card{position:absolute;left:60px;right:60px;top:640px;background:#fff;border-radius:64px;padding:56px;opacity:0;box-shadow:0 30px 70px rgba(16,59,56,.22)}
+.q{position:absolute;left:100px;top:1385px;white-space:nowrap;background:#fff;border-radius:44px 44px 44px 12px;padding:36px 48px;font:700 58px/1.22 Inter,'Noto Color Emoji';opacity:0;box-shadow:0 24px 60px rgba(16,59,56,.28);transform-origin:0 100%}
+#card{position:absolute;left:60px;right:60px;top:660px;background:#fff;border-radius:64px;padding:56px;opacity:0;box-shadow:0 30px 70px rgba(16,59,56,.22)}
 #card .u{font:700 38px Inter;color:#4F6158;display:flex;justify-content:space-between}
 .bub{margin-top:36px;background:#E9F3E4;border-radius:40px 40px 40px 12px;padding:46px 48px;font:500 60px/1.36 Inter,'Noto Color Emoji'}
 .btn{margin-top:40px;height:156px;border-radius:44px;background:#167A42;color:#fff;display:grid;place-items:center;font:700 56px Inter}
 #end{position:absolute;inset:0;background:#103B38;color:#F2EFE4;padding:0 70px 160px;display:flex;flex-direction:column;justify-content:center;clip-path:circle(0 at 50% 60%)}
 .wm{font:900 200px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none}
 #end p{font:700 66px/1.25 Inter;margin-top:60px}.url{margin-top:56px;align-self:flex-start;background:#E3F57A;color:#0A2C2A;border-radius:36px;padding:32px 52px;font:700 64px Inter}
-body.cover #dots,body.cover #clock{display:none}body.cover #win{left:120px;width:840px;top:790px;height:770px}body.cover h1{left:120px;top:460px;font-size:142px!important}
+body.cover #dots,body.cover #clock{display:none}body.cover h1{left:120px;bottom:620px}
+/* le message occupe le centre : son titre passe au-dessus */
+#heads h1:nth-child(8){bottom:auto;top:354px}#clock,#dots,#heads,#quotes,#card,#end{z-index:2}#heads,#quotes{position:absolute;inset:0}#end{z-index:3}
 </style>
 <div id="clock"></div><div id="dots"></div>
 <div id="win"><img id="bg"><div id="vhs"><svg viewBox="0 0 100 60"><path d="M48 4 V56 L6 30Z M94 4 V56 L52 30Z" fill="#F2EFE4" stroke="#F2EFE4" stroke-width="6" stroke-linejoin="round"/></svg></div></div>
@@ -48,7 +50,7 @@ S.forEach((s,i)=>{$('#heads').insertAdjacentHTML('beforeend',`<h1 ${s[5]?`style=
 $('#dots').innerHTML='<i><b></b></i>'.repeat(5);
 const H=[...document.querySelectorAll('h1')],Q=[...document.querySelectorAll('.q')],D=[...document.querySelectorAll('#dots b')];
 // titres ajustés à la largeur
-document.fonts.ready.then(()=>{H.forEach(h=>{h.style.display='inline-block';h.style.right='auto';const f=parseFloat(getComputedStyle(h).fontSize),w=h.scrollWidth;if(w>960)h.style.fontSize=f*960/w+'px'})});
+document.fonts.ready.then(()=>{H.forEach(h=>{h.style.display='inline-block';h.style.right='auto';const f=parseFloat(getComputedStyle(h).fontSize),w=h.scrollWidth;if(w>960)h.style.fontSize=(f*880/(w-80))+'px'})});
 function seek(t){
  const b=t/B+1e-4,n=S.findIndex(s=>b>=s[0]&&b<s[1]),i=n<0?S.length-1:n,s=S[i],x=b-s[0];
  H.forEach((h,k)=>{const on=k==i;h.style.opacity=on?1:0;if(on){const p=i==0?1:pop(x/.9);h.style.transform=`translateY(${(1-p)*46}px) scale(${.94+.06*p})`;h.style.transformOrigin='0 60%'}});
@@ -62,10 +64,10 @@ function seek(t){
  D.forEach((d,k)=>{let v=i<6?(i-1>k?1:i-1==k?cl(x/(s[1]-s[0])):0):i==6?cl(5*(1-x/1.8)-k):0;d.style.width=v*100+'%'});
  $('#dots').style.opacity=i>0&&i<=6?1:0;
  // cadre vidéo : petit choc à chaque coupe, tremblement pour la colère
- const w=$('#win'),hit=i==0?0:1-ease(x/.8);let tr=`scale(${1+.035*hit})`;
+ const w=$('#win'),hit=i==0?0:1-ease(x/.8);let tr='scale(1.02)';
  if(i==4){const a=9*Math.exp(-Math.max(0,x-.75)*.9)*(x>.75);tr+=` translate(${Math.sin(t*95)*a}px,${Math.cos(t*81)*a}px)`}
- w.style.transform=tr;$('#bg').style.transform=`scale(${1.02+.05*x/4+.08*hit})`;
- w.style.opacity=i==7?0:1;$('#vhs').style.opacity=i==6?1:0;$('#vhs').style.backgroundPositionY=(t*900%14)+'px';$('#vhs svg').style.transform=`scale(${1+.08*Math.sin(b*Math.PI*2)})`;
+ w.style.transform=tr;$('#bg').style.transform=`scale(${1.02+.04*Math.min(x,4)/4+.06*hit})`;
+ $('#vhs').style.opacity=i==6?1:0;$('#vhs').style.backgroundPositionY=(t*900%14)+'px';$('#vhs svg').style.transform=`scale(${1+.08*Math.sin(b*Math.PI*2)})`;
  // le message
  const card=$('#card');if(i==7){const p=pop(x/1.1);card.style.opacity=1;card.style.transform=`translateY(${(1-p)*120}px)`;
   const k=cl(1-Math.abs(x-3.5)/.35),sent=x>=3.7,bt=$('.btn');bt.style.transform=`scale(${1-.08*k})`;bt.textContent=sent?'Sent ✓':'Send on WhatsApp';bt.style.background=sent?'#103B38':'#167A42';bt.style.color=sent?'#E3F57A':'#fff'}else card.style.opacity=0;

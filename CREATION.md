@@ -38,6 +38,8 @@ Installation :
 ## Style (prioritaire)
 - **Images claires et lumineuses.** Pas de vidéo sombre : le 002 est la référence pour le rythme et le montage, pas pour la lumière.
 - Rendu humain et simple, jamais « trop IA » ni « luxe » retouché. Fond crème ou vert, emojis Google (Noto) dans les visuels. Vert exact #103B38.
+- **Image toujours en plein écran**, Reels et carrousels : jamais dans un cadre ni sur une moitié d'écran. Le texte se pose dessus, en étiquettes, sans cacher les visages ni les ongles.
+- **Ongles : de vraies photos, très belles** (finition nette, nail art soigné, lumière claire). Jamais d'ongles dessinés, nus ou abîmés. Pixabay vidéo est pauvre sur ce thème : chercher des photos avec Actions → `photos`, puis sur Pexels et Unsplash (téléchargement depuis images.pexels.com et images.unsplash.com).
 - Beaux ongles et nail art, personnes au look naturel. Transitions fluides, musique dynamique.
 - **Téléphone à l'écran : toujours un style iPhone (iOS) moderne** : cadre fin, îlot en haut, barre d'état, écran d'appel à boutons ronds, écran verrouillé avec fond d'écran, notifications en verre dépoli. Jamais un simple rectangle avec du texte. Modèle : `#phone` dans `studio/004-four-calls.html`. Pas de logo Apple.
 - Cible n° 1 : les nail artists à Malte. Ensuite barbiers, salons, massage, lash et brow, tatoueurs.
