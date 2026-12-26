@@ -64,7 +64,7 @@ Installation :
 1. ✅ Jour de repos et messages (002)
 2. ✅ Le client qui ne vient pas (no-show) (003)
 3. ✅ Barbier : téléphone qui sonne pendant une coupe (004)
-4. « Time to come back » : la cliente régulière qui oublie
+4. ✅ « Time to come back » : la cliente régulière qui oublie (005)
 5. Le carnet papier contre l'agenda
 6. Ajouter un client au téléphone en 10 secondes
 7. Pas de commission : tes clients restent les tiens

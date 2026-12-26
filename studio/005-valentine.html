@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#fff;font-family:Inter,'Noto Color Emoji';color:#0A2C2A}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F2EFE4}
+.sage{background:#D9E4D8}.green{background:#103B38;color:#F2EFE4}
+h2{font:900 108px/.98 'Inter Tight','Noto Color Emoji';letter-spacing:-.04em;word-spacing:.05em;color:#103B38}.green h2{color:#F2EFE4}
+p{font:500 43px/1.36 Inter,'Noto Color Emoji';letter-spacing:-.01em}
+.in{position:absolute;left:100px;right:100px;top:104px}
+.date{display:inline-flex;align-items:center;gap:22px;font:700 40px/1 Inter;margin-bottom:38px}
+.date b{background:#103B38;color:#F2EFE4;border-radius:50px;padding:19px 32px 20px}.green .date b{background:#E3F57A;color:#0A2C2A}
+.date i{font-style:normal;font-weight:600;color:#4F6158}.green .date i{color:#C9D6CB}
+.in p{margin-top:32px}.hand{position:absolute;left:0;bottom:-62px;overflow:visible}
+/* 1 */
+#s1 .hand{bottom:auto;top:-122px;transform:rotate(180deg)}
+#s1 .tx{position:absolute;left:100px;bottom:84px;display:flex;flex-direction:column;align-items:flex-start}
+#s1 .tx span{font:900 104px/1 'Inter Tight';letter-spacing:-.04em;word-spacing:.05em;padding:13px 30px 21px;border-radius:24px;color:#103B38;margin:-7px 0 0 -30px;white-space:nowrap}
+#s1 .tx span.g{margin-left:0;background:#103B38;color:#E3F57A}#s1 .tx span.g.a{margin-top:14px}
+#s1 .tx em{font:700 40px/1 Inter;background:#fff;border-radius:50px;padding:21px 32px;margin-top:30px}
+/* 5 téléphone façon iPhone */
+#ph{position:absolute;left:100px;top:392px;width:620px;height:1300px;border-radius:104px;padding:6px;background:linear-gradient(100deg,#8d8f92,#e6e7e9 6%,#7b7d80 12%,#55575a 50%,#7b7d80 88%,#e6e7e9 94%,#8d8f92);box-shadow:0 30px 80px rgba(10,44,42,.28)}
+#ph>div{height:100%;border-radius:98px;background:#050606;padding:13px}#sc{position:relative;height:100%;border-radius:86px;overflow:hidden;background:#EFE9DF}
+#isl{position:absolute;left:50%;top:19px;width:170px;height:49px;margin-left:-85px;border-radius:30px;background:#000;z-index:3}
+#hd{height:206px;background:#FBFAF7;border-bottom:1.5px solid #ddd8cd;position:relative}#hd .t{position:absolute;left:62px;top:27px;font:600 28px/1 Inter}
+#hd .bt{position:absolute;right:46px;top:29px;height:24px}
+#hd .c{position:absolute;left:28px;top:98px;display:flex;align-items:center;gap:17px;font:600 32px/1.2 Inter}#hd .c svg{width:20px}#hd .av{width:76px;height:76px;border-radius:50%;background:#E7B9A6;color:#5b2d1f;display:grid;place-items:center;font:700 32px Inter}
+.dy{display:table;margin:26px auto 22px;background:#fff;border-radius:16px;padding:9px 20px;font:500 23px/1.2 Inter;color:#5a6662}
+.bu{margin:0 20px 0 44px;background:#D8F5CC;border-radius:32px 32px 8px 32px;padding:24px 27px 18px;font:400 37px/1.36 Inter,'Noto Color Emoji';letter-spacing:-.012em;color:#101c1a;position:relative}
+.bu u{color:#0b6a8a;word-break:break-all}.bu small{display:block;text-align:right;font:400 21px/1 Inter;color:#5d7a5c;margin-top:9px}.bu small b{color:#1c86c9;font-weight:600;letter-spacing:-.35em;padding-right:.35em}
+.no{position:absolute;left:752px;width:250px;font:700 36px/1.18 Inter;color:#103B38}.no i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#103B38;color:#F2EFE4;font:700 31px Inter;margin-bottom:12px}
+.re{display:table;margin:20px 0 0 20px;background:#fff;border-radius:32px 32px 32px 8px;padding:22px 27px;font:400 37px/1.2 Inter,"Noto Color Emoji";letter-spacing:-.012em;color:#101c1a}
+/* 6 */
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px;height:126px;padding:0 34px;margin-top:18px;font:600 46px/1 Inter,'Noto Color Emoji';letter-spacing:-.02em}.row span+span{font:700 44px 'Inter';color:#103B38}
+/* 7 */
+#s7 .ph{position:absolute;left:0;top:0;width:1080px;height:620px;background-size:cover}
+#s7 .in{top:684px}#s7 h2{font-size:88px}#s7 p{font-size:38px;margin-top:24px}
+.wm{font:900 78px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em}
+.ft{position:absolute;left:100px;right:100px;bottom:80px;display:flex;justify-content:space-between;align-items:center}.url{background:#E3F57A;color:#0A2C2A;border-radius:28px;padding:24px 36px;font:700 44px/1 Inter}
+</style>
+<div class="s" id="s1"><div class="tx"><span>You did her</span><span>Christmas nails.</span><span class="g a">Who’s doing her</span><span class="g">Valentine’s ones?</span><em>3 dates to keep her 👉</em></div></div>
+<div class="s" id="s2"><div class="in"><div class="date"><b>Tue 22 Dec</b><i>Fresh set</i></div><h2>“Obsessed! See<br>you in January!”</h2><p>She means it. She’ll also forget.<br><b>Offer the next date before she leaves.</b></p></div></div>
+<div class="s sage" id="s3"><div class="in"><div class="date"><b>Tue 12 Jan</b><i>3 weeks later</i></div><h2>Now she sees<br>it every day.</h2><p>Gel usually lasts 2 to 3 weeks.<br><b>No new booking? Today is the day to write.</b></p></div></div>
+<div class="s green" id="s4"><div class="in"><div class="date"><b>Tue 19 Jan</b><i>4 weeks later</i></div><h2>Still quiet?<br>One last hello.</h2><p>Then let it go. Two kind messages feel<br>like care. Five feel like chasing.</p></div></div>
+<div class="s" id="s5"><div class="in"><h2>What to write<br>on 12 January</h2></div>
+<div id="ph"><div><div id="sc"><div id="isl"></div><div id="hd"><span class="t">10:12</span><svg class="bt" viewBox="0 0 106 24"><g fill="#111"><rect y="15" width="6" height="9" rx="2"/><rect x="9" y="10" width="6" height="14" rx="2"/><rect x="18" y="5" width="6" height="19" rx="2"/><rect x="27" width="6" height="24" rx="2"/></g><rect x="51" y="1" width="46" height="22" rx="7" fill="none" stroke="#111" stroke-opacity=".45" stroke-width="2"/><rect x="54.500" y="4.500" width="34" height="15" rx="4" fill="#111"/><path d="M100 8.500v7c2-.8 2.800-2 2.800-3.500s-.8-2.700-2.800-3.500z" fill="#111" opacity=".5"/></svg><div class="c"><svg viewBox="0 0 20 34" fill="none" stroke="#103B38" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 3 17l14 14"/></svg><div class="av">M</div>Maria</div></div>
+<div class="dy">Today</div><div class="bu">Hey Maria 👋 It’s been 3 weeks since your last gel manicure at Nails by Mia. Time for your refill? 💅<br>Book in 2 taps: <u>getbackto.eu/b/nails-by-mia/r/k7…</u><br>Reply STOP to unsubscribe<small>10:12 <b>✓✓</b></small></div><div class="re">Booked! Thursday at 5 🥰</div></div></div></div>
+<div class="no" style="top:640px"><i>1</i>Her name</div><div class="no" style="top:780px"><i>2</i>How long it’s been</div><div class="no" style="top:962px"><i>3</i>A link to pick a time</div><div class="no" style="top:1144px"><i>4</i>An easy way to say stop</div></div>
+<div class="s sage" id="s6"><div class="in"><div class="date"><b>Save this 🔖</b></div><h2 style="font-size:98px">No new booking?<br>Write after…</h2><div style="height:26px"></div>
+<div class="row"><span>💅 Gel manicure</span><span>3 weeks</span></div><div class="row"><span>✨ Infill</span><span>2–3 weeks</span></div><div class="row"><span>👁️ Lash fill</span><span>3 weeks</span></div><div class="row"><span>💈 Skin fade</span><span>3 weeks</span></div><div class="row"><span>🦶 Pedicure</span><span>5 weeks</span></div>
+<p style="font-size:35px;margin-top:28px;color:#33504a">Starting points, not rules. You know your clients.</p></div></div>
+<div class="s green" id="s7"><div class="ph"></div><div class="in"><h2>Don’t count weeks.<br>Do nails.</h2><p>Set the weeks for each service. When a client is due, her message is ready. You just tap Send.</p><p style="color:#E3F57A;font-weight:600">Free during our pilot in Malta,<br>for at least 30 days.</p></div>
+<div class="ft"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div><div class="url">getbackto.eu</div></div></div>
+<script>
+// La même main sur 3 images : le vernis avance avec la repousse (gap, en px).
+const Q=new URLSearchParams(location.search);
+document.querySelector('#s7 .ph').style.cssText=`background-image:url(${Q.get('bg')}/end.jpg);background-size:1420px;background-position:78% 12%`;
+// ongle amande : base (cuticule) en y=0, pointe vers le haut
+const nail=(w,l)=>`M${-w} -26 C${-w} 14 ${-w*.62} 30 0 30 C${w*.62} 30 ${w} 14 ${w} -26 C${w*1.05} ${-l*.55} ${w*.62} ${-l} 0 ${-l} C${-w*.62} ${-l} ${-w*1.05} ${-l*.55} ${-w} -26Z`;
+const ART=[
+ `<rect x="-90" y="-420" width="180" height="480" fill="#B3202C"/>`,
+ `<rect x="-90" y="-420" width="180" height="480" fill="#F8F1E6"/>${[...Array(12)].map((_,i)=>`<path d="M-100 ${-400+i*46} L100 ${-470+i*46} l0 21 L-100 ${-379+i*46}Z" fill="#B3202C"/>`).join('')}`,
+ `<rect x="-90" y="-420" width="180" height="480" fill="#14564B"/>${[[-22,-70,9],[26,-120,14],[-18,-172,12],[18,-214,8],[30,-52,6],[-34,-122,5]].map(([x,y,r])=>`<path transform="translate(${x} ${y})" d="M0 ${-r*1.7} L${r*.42} ${-r*.42} L${r*1.7} 0 L${r*.42} ${r*.42} L0 ${r*1.7} L${-r*.42} ${r*.42} L${-r*1.7} 0 L${-r*.42} ${-r*.42}Z" fill="#EBC66B"/>`).join('')}`,
+ `<rect x="-90" y="-420" width="180" height="480" fill="#B3202C"/>`];
+const F=[[205,250,88,64,218,-7],[425,118,94,70,250,-2],[652,140,92,68,244,3],[868,268,82,59,206,8]]; // x, y cuticule, demi-doigt, demi-ongle, longueur, angle
+// couverture : l'auriculaire porte déjà les ongles de Saint-Valentin
+const LOVE=`<rect x="-90" y="-420" width="180" height="480" fill="#F7B9C4"/>${[[2,-58,1.15],[-24,-122,.7],[20,-150,.8]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s}) rotate(180)" d="M0 24 C-34 2 -30 -24 -13 -24 C-5 -24 0 -18 0 -13 C0 -18 5 -24 13 -24 C30 -24 34 2 0 24Z" fill="#C2202F"/>`).join('')}`;
+function hand(gap,id,art=ART){return `<svg class="hand" width="1080" height="700" viewBox="0 0 1080 700"><defs><linearGradient id="sk${id}" x1="0" x2="1"><stop offset="0" stop-color="#D79F80"/><stop offset=".3" stop-color="#EDC0A3"/><stop offset=".72" stop-color="#E9B898"/><stop offset="1" stop-color="#CB9072"/></linearGradient><linearGradient id="gl${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient></defs>`+
+ F.map(([x,y,f,w,l,a],i)=>{const L=l+gap,b=y+140;return `<g transform="translate(${x} ${b}) rotate(${a})">
+ <path d="M${-f} 640 C${-f-3} 300 ${-f+2} 160 ${-f+3} 10 C${-f+5} -95 ${-f*.55} -128 0 -128 C${f*.55} -128 ${f-5} -95 ${f-3} 10 C${f-2} 160 ${f+3} 300 ${f} 640Z" fill="url(#sk${id})"/>
+ <path d="M${-f*.5} 172 q${f*.5} 15 ${f} 0M${-f*.42} 193 q${f*.42} 12 ${f*.84} 0" fill="none" stroke="#B97E60" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+ <path d="${nail(w+5,l*.5)}" fill="#C98B6D" opacity=".5" transform="translate(0 4)"/>
+ <clipPath id="n${id}${i}"><path d="${nail(w,L)}"/></clipPath><clipPath id="p${id}${i}"><path d="${nail(w,l)}"/></clipPath>
+ <g clip-path="url(#n${id}${i})"><rect x="-100" y="-440" width="200" height="500" fill="#F3C6BA"/><ellipse cx="0" cy="30" rx="${w*.6}" ry="${Math.min(26,gap*.55)}" fill="#FBE6DE"/>
+ <g transform="translate(0 ${-gap})"><g clip-path="url(#p${id}${i})">${art[i]}</g>${gap?`<path d="M${-w} -26 C${-w} 14 ${-w*.62} 30 0 30 C${w*.62} 30 ${w} 14 ${w} -26" fill="none" stroke="#7a3b2f" stroke-opacity=".28" stroke-width="5" transform="translate(0 3)"/>`:''}</g>
+ <rect x="${-w-6}" y="-440" width="${2*w+12}" height="500" fill="url(#gl${id})"/><path d="M${-w*.52} ${-gap-18} C${-w*.6} ${-L*.45} ${-w*.42} ${-L*.72} ${-w*.24} ${-L*.84}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".6"/></g></g>`}).join('')+'</svg>'}
+document.getElementById('s1').insertAdjacentHTML('afterbegin',hand(0,1,[LOVE,ART[1],ART[2],ART[3]]));
+[[2,0],[3,46],[4,66]].forEach(([n,g])=>document.getElementById('s'+n).insertAdjacentHTML('beforeend',hand(g,n)));
+</script></html>
