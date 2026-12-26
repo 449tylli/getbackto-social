@@ -4,6 +4,7 @@
   MODE=sounds QUERY="scissors|salon ambience" -> sons sur Openverse, domaine public (CC0) seulement
   MODE=music  QUERY="funk|disco"          -> vraies musiques d'artistes sur Openverse (https://github.com/WordPress/openverse) :
                                             CC0, domaine public ou CC BY (usage commercial permis ; CC BY = citer l'artiste)
+  MODE=photos QUERY="nail art|gel nails"  -> photos Pixabay verticales ou carrées, liste dans les logs
   MODE=fetch  QUERY="123,456"            -> télécharge ces vidéos dans out/
 Les clips bruts ne vont jamais dans le dépôt : seulement la vidéo montée."""
 import io, json, os, pathlib, sys
@@ -51,6 +52,17 @@ elif MODE == "music":
                 print(json.dumps({"q": q, "id": h["id"], "title": h["title"], "s": round(h["duration"] / 1000), "license": f"{h['license']} {h.get('license_version')}",
                                   "by": h.get("creator"), "genres": h.get("genres"), "tags": [t["name"] for t in (h.get("tags") or [])][:8], "page": h["foreign_landing_url"],
                                   "url": h["url"], "credit": h.get("attribution")}, ensure_ascii=False))
+elif MODE == "photos":
+    seen = set()
+    for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
+        r = requests.get("https://pixabay.com/api/", params={"key": KEY, "q": q, "image_type": "photo", "safesearch": "true", "per_page": 60}, timeout=60)
+        if r.status_code != 200:  # ne jamais afficher l'adresse : elle contient la clé
+            sys.exit(f"Pixabay a répondu {r.status_code} : {r.text[:150].replace(KEY, '***')}")
+        for h in r.json()["hits"]:
+            if h["id"] in seen: continue
+            seen.add(h["id"])
+            print(json.dumps({"q": q, "id": h["id"], "size": f"{h['imageWidth']}x{h['imageHeight']}", "tags": h["tags"], "by": h["user"], "ai": h.get("isAiGenerated"),
+                              "page": h["pageURL"], "thumb": h["previewURL"], "url": h["previewURL"].replace("_150.", "_1280.")}, ensure_ascii=False))
 elif MODE == "search":
     found, tiles = [], []
     for q in [x.strip() for x in QUERY.split("|") if x.strip()][:12]:
