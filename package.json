@@ -1,1 +1,1 @@
-{ "name": "getbackto-social", "private": true, "dependencies": { "@fontsource/inter": "^5", "@fontsource/inter-tight": "^5" } }
+{"name":"getbackto-social","private":true,"dependencies":{"@fontsource/caveat":"^6.0.1","@fontsource/covered-by-your-grace":"^6.0.0","@fontsource/gochi-hand":"^6.0.0","@fontsource/inter":"^5","@fontsource/inter-tight":"^5","@fontsource/jetbrains-mono":"^6.0.1","@fontsource/nothing-you-could-do":"^6.0.0","@fontsource/reenie-beanie":"^6.0.0"}}

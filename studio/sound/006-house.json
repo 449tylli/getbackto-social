@@ -1,0 +1,66 @@
+{
+ "duration": 18,
+ "lufs": -14,
+ "music": {
+  "db": 0
+ },
+ "grooves": [],
+ "tracks": [
+  {
+   "title": "House loops 103 simple mix 120 bpm.wav",
+   "by": "josefpres",
+   "license": "cc0 1.0",
+   "page": "https://freesound.org/people/josefpres/sounds/606950",
+   "url": "https://cdn.freesound.org/previews/606/606950_5674468-hq.mp3",
+   "db": -5,
+   "parts": [
+    [
+     0,
+     9.5,
+     0
+    ],
+    [
+     10.5,
+     18,
+     8.5
+    ]
+   ]
+  }
+ ],
+ "sfx": [
+  {"t": 0.0, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 0.4, "cut": 0.55, "db": -9, "why": "on ajoute Julia"},
+  {"t": 0.85, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.1, "cut": 0.35, "db": -9, "why": "3:30"},
+  {"t": 1.15, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.6, "cut": 0.25, "db": -10, "why": "4ish"},
+  {"t": 1.6, "sound": "splash/small", "db": -6, "why": "le café tombe", "duck": 3},
+  {"t": 1.78, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 2.2, "cut": 0.2, "db": -12, "why": "5:30"},
+  {"t": 2, "sound": "pop/soft", "db": -7, "why": "étiquette", "seed": 1},
+  {"t": 2.4, "sound": "hit/drop", "db": -13, "why": "deuxième ligne", "seed": 1},
+  {"t": 2.45, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 0.5, "cut": 0.45, "db": -6, "why": "cercle rouge 1"},
+  {"t": 3.0, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.4, "cut": 0.2, "db": -7, "why": "x3"},
+  {"t": 4, "sound": "pop/soft", "db": -7, "why": "étiquette", "seed": 2},
+  {"t": 4.4, "sound": "hit/drop", "db": -13, "why": "deuxième ligne", "seed": 2},
+  {"t": 4.45, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.0, "cut": 0.4, "db": -6, "why": "cercle rouge 2"},
+  {"t": 4.85, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 2.0, "cut": 0.2, "db": -7, "why": "?!?"},
+  {"t": 6, "sound": "pop/soft", "db": -7, "why": "étiquette", "seed": 3},
+  {"t": 6.15, "sound": "cup/set", "db": -6, "why": "la tasse", "duck": 2},
+  {"t": 6.4, "sound": "hit/drop", "db": -13, "why": "deuxième ligne", "seed": 3},
+  {"t": 7.0, "sound": "splash/small", "db": -9, "why": "retour sur la tache", "seed": 2},
+  {"t": 7.2, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 0.6, "cut": 0.2, "db": -7, "why": "Carla?"},
+  {"t": 7.5, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.3, "cut": 0.24, "db": -7, "why": "Carmen?"},
+  {"t": 8, "sound": "pop/soft", "db": -7, "why": "étiquette", "seed": 4},
+  {"t": 8.4, "sound": "hit/drop", "db": -13, "why": "deuxième ligne", "seed": 4},
+  {"t": 8.45, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 1.7, "cut": 0.4, "db": -6, "why": "cercle rouge 3"},
+  {"t": 8.95, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 0.7, "cut": 0.22, "db": -7, "why": "name??"},
+  {"t": 9.55, "sound": "vrai stylo", "url": "https://cdn.freesound.org/previews/235/235669_3874905-hq.mp3", "page": "https://freesound.org/s/235669", "in": 2.2, "cut": 0.4, "db": -3, "why": "Bye!"},
+  {"t": 10.3, "sound": "vrai papier déchiré", "db": -3, "why": "la page s'en va", "url": "https://cdn.freesound.org/previews/234/234221_1427986-hq.mp3", "page": "https://freesound.org/s/234221", "in": 0, "cut": 0.62},
+  {"t": 10.75, "sound": "slam/title", "db": -9, "why": "Taking into 2027", "duck": 3},
+  {"t": 12.05, "sound": "whoosh/soft", "db": -7, "why": "le téléphone monte", "align": "peak"},
+  {"t": 12.75, "sound": "notify/lift", "db": -6, "why": "nouvelle réservation", "pitch": "A5", "duck": 4},
+  {"t": 13.3, "sound": "pop/bubble", "db": -9, "why": "la ligne se range dans l'agenda"},
+  {"t": 14.5, "sound": "whoosh/airy", "db": -9, "why": "les ongles", "align": "peak"},
+  {"t": 14.9, "sound": "pop/soft", "db": -9, "why": "On the nails", "seed": 6},
+  {"t": 16.1, "sound": "whoosh/soft", "db": -8, "why": "le vert monte", "align": "peak", "seed": 4},
+  {"t": 16.3, "sound": "slam/title", "db": -10, "why": "logo", "duck": 3},
+  {"t": 16.62, "sound": "pop/soft", "db": -9, "why": "getbackto.eu", "seed": 7}
+ ]
+}
