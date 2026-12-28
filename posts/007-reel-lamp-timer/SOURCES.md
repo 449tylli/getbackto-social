@@ -25,3 +25,8 @@ Autres effets fabriqués avec Earshot (MIT, sons libres), voir studio/sound/007-
 L'écran « Add booking » reprend la vraie fenêtre de l'app (revisit/src/app/dashboard/QuickAdd.tsx). Prénoms, numéro, dates et heures : des exemples. La durée de lampe (30 s) est un exemple : elle dépend du gel et de la lampe.
 
 Refaire : studio/007-frames.py (images de fond), studio/soundtrack.py avec studio/sound/007-arcade.json, studio/film.py avec studio/007-lamp.html (17,9 s), puis studio/007-cover.py.
+
+## Version illustrée (`reel-illustrated.mp4`, `cover-illustrated.jpg`)
+Demandée par Lucas, avec 3 captures du compte Instagram niro_ai__ en exemple. Repris : le principe (une scène illustrée, des personnages, une petite histoire, un titre court). Rien de copié : personnages, décor de Malte et couleurs sont des dessins originaux faits en code (studio/007-scene.js).
+Même histoire, même musique et même photo d'ongles ; les trois plans vidéo Pexels ne sont pas utilisés.
+Refaire : studio/soundtrack.py avec studio/sound/007-illustrated.json, studio/film.py avec studio/007-illustrated.html (dans le dossier de fonds, garder seulement les images 0419 à 0491), puis studio/007-illustrated-cover.py.
