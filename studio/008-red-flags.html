@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#fff;font-family:Inter,'Noto Color Emoji';color:#0A2C2A}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F2EFE4}.s>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* question : étiquettes un peu penchées, comme des autocollants */
+.q{position:absolute;left:84px;display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-2deg);transform-origin:0 50%}
+.q b{font:900 92px/1 'Inter Tight','Noto Color Emoji';letter-spacing:-.04em;word-spacing:.05em;padding:12px 30px 20px;border-radius:24px;background:#F2EFE4;color:#103B38;margin-top:-7px;white-space:nowrap}.q b.g{background:#103B38;color:#E3F57A}
+.n{font:700 36px/1 Inter;background:#103B38;color:#E3F57A;border-radius:50px;padding:18px 28px 19px;margin-bottom:22px;white-space:nowrap}
+.w{font:700 42px/1 Inter,'Noto Color Emoji';background:#fff;border-radius:50px;padding:22px 34px;margin-top:24px;white-space:nowrap}
+/* les deux réponses */
+.a{position:absolute;left:84px;right:84px;bottom:84px;display:flex;flex-direction:column;gap:18px}
+.c{display:flex;align-items:center;gap:28px;border-radius:36px;padding:26px 34px 26px 26px;background:#fff;box-shadow:0 14px 40px rgba(10,44,42,.16)}
+.c p{font:700 44px/1.16 Inter;letter-spacing:-.025em}.c small{display:block;font:500 34px/1.25 Inter;letter-spacing:-.01em;margin-top:8px;color:#4F6158}
+.f{flex:none;width:112px;height:112px;border-radius:28px;background:#FBE4DF;display:grid;place-items:center;font:66px/1 'Noto Color Emoji'}
+.ok{background:#103B38;color:#F2EFE4}.ok small{color:#E3F57A}.ok .f{background:#F2EFE4}.ok .f i{font-style:normal;filter:hue-rotate(150deg) saturate(.75) brightness(.95)}
+.soft{filter:blur(9px) brightness(1.06);transform:scale(1.06)}
+/* fiche à enregistrer */
+#card{position:absolute;left:84px;right:84px;bottom:84px;background:#fff;border-radius:44px;padding:16px 40px 34px;box-shadow:0 20px 60px rgba(10,44,42,.18)}
+.r{display:flex;align-items:center;gap:26px;height:116px;border-bottom:2px solid #E8E4D8;font:600 40px/1.1 Inter;letter-spacing:-.025em}.r i{flex:none;width:50px;height:50px;border:4px solid #103B38;border-radius:14px}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.sc div{background:#F2EFE4;border-radius:24px;padding:20px 10px 22px;text-align:center;font:600 32px/1.2 Inter;letter-spacing:-.02em}.sc b{display:block;font:700 40px/1.25 Inter,'Noto Color Emoji';color:#103B38}
+#end{position:absolute;left:0;right:0;bottom:0;background:#103B38;color:#F2EFE4;padding:50px 84px 66px;border-radius:56px 56px 0 0}#end h2{font:900 92px/.98 'Inter Tight';letter-spacing:-.04em;word-spacing:.05em}
+#end p{font:500 40px/1.34 Inter;letter-spacing:-.01em;margin-top:24px}#end p.l{color:#E3F57A;font-weight:600;font-size:38px;margin-top:14px;letter-spacing:-.02em}
+.wm{font:900 76px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em}
+.ft{margin-top:36px;display:flex;justify-content:space-between;align-items:center}.url{background:#E3F57A;color:#0A2C2A;border-radius:28px;padding:24px 36px;font:700 44px/1 Inter}
+</style>
+<div class="s" id="s1"><img data-p="pink" style="height:1920px;top:-105px"><div class="q" style="bottom:100px"><b>Is your booking app</b><b class="g">a red flag? 🚩</b><div class="w">4 questions. Count your flags 👉</div></div></div>
+<div class="s" id="s2"><img data-p="pastel" style="height:1350px;top:-1221px;transform:scaleY(-1);object-position:62% 0"><img data-p="pastel" style="height:1350px;top:128px;object-position:62% 0"><div class="q" style="top:92px"><div class="n">1 / 4 · The fee</div><b>Your regular rebooks.</b><b class="g">Do you pay for it?</b></div>
+<div class="a"><div class="c"><div class="f"><i style="font-style:normal">🚩</i></div><p>Yes, a cut every time<small>Example: 30% of a €40 set = €12</small></p></div><div class="c ok"><div class="f"><i>🚩</i></div><p>No. She was already mine<small>The full €40 stays with you</small></p></div></div></div>
+<div class="s" id="s3"><img data-p="chrome" style="filter:brightness(1.14)"><div class="q" style="top:92px"><div class="n">2 / 4 · The page</div><b>Who else is on</b><b class="g">your booking page?</b></div>
+<div class="a"><div class="c"><div class="f"><i style="font-style:normal">🚩</i></div><p>Other nail techs nearby<small>One tap and she’s on their page</small></p></div><div class="c ok"><div class="f"><i>🚩</i></div><p>Nobody. Just me<small>Your name, your photos, your work</small></p></div></div></div>
+<div class="s" id="s4"><img data-p="linen" style="height:1440px;top:-1377px;transform:scaleY(-1)"><img data-p="linen" style="height:1440px;top:62px"><div class="q" style="top:92px"><div class="n">3 / 4 · The messages</div><b>Who writes</b><b class="g">to your clients?</b></div>
+<div class="a"><div class="c"><div class="f"><i style="font-style:normal">🚩</i></div><p>The app, with offers<br>from other salons</p></div><div class="c ok"><div class="f"><i>🚩</i></div><p>Me, from my own number<small>She knows exactly who it is</small></p></div></div></div>
+<div class="s" id="s5"><img data-p="blue"><div class="q" style="top:92px"><div class="n">4 / 4 · Her side</div><b>What does she</b><b class="g">need to book?</b></div>
+<div class="a"><div class="c"><div class="f"><i style="font-style:normal">🚩</i></div><p>An app, an account<br>and a password</p></div><div class="c ok"><div class="f"><i>🚩</i></div><p>My link and a free time<small>Booked before her coffee gets cold</small></p></div></div></div>
+<div class="s" id="s6"><img class="soft" data-p="shelves"><div class="q" style="top:88px"><div class="n" style="font-family:Inter,'Noto Color Emoji'">Save this 🔖</div><b>Before you sign up</b><b class="g">to any app, ask:</b></div>
+<div id="card"><div class="r"><i></i>Do I pay when a regular rebooks?</div><div class="r"><i></i>Are other salons on my page?</div><div class="r"><i></i>Do you message my clients?</div><div class="r"><i></i>Do clients need an account?</div><div class="r"><i></i>Bonus: can prices just change?</div>
+<div class="sc"><div><b>0 🚩</b>Keep it</div><div><b>1–2 🚩</b>Ask them why</div><div><b>3+ 🚩</b>Time to move</div></div></div></div>
+<div class="s" id="s7"><img data-p="salon" style="height:1000px;top:-120px;object-position:58% 50%"><div id="end"><h2>Your clients<br>stay yours.</h2><p>Your own booking page. No commission, no other salons, no account for your clients.</p><p class="l">Free during our pilot in Malta, for at least 30 days.</p><div class="ft"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div><div class="url">getbackto.eu</div></div></div></div>
+<script>const bg=new URLSearchParams(location.search).get('bg');document.querySelectorAll('img').forEach(i=>i.src=bg+'/'+i.dataset.p+'.jpg')</script></html>
