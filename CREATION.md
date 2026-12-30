@@ -70,7 +70,7 @@ Installation :
 5. ✅ Le carnet papier contre l'agenda (006)
 6. ✅ Ajouter un client au téléphone en 10 secondes (007)
 7. ✅ Pas de commission : tes clients restent les tiens (008)
-8. Le lien dans la bio Instagram
+8. ✅ Le lien dans la bio Instagram (009)
 9. À domicile : ton adresse reste privée
 10. Demander un avis au bon moment
 11. Jours de congé : bloqués en un geste

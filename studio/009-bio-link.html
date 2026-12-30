@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css"><link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/700.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE4;font-family:Inter,'Noto Color Emoji';color:#0A2C2A;position:relative}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}
+#heart{position:absolute;left:390px;top:1010px;width:300px;height:300px;opacity:0;filter:drop-shadow(0 16px 30px rgba(10,44,42,.35))}
+#phone{position:absolute;left:90px;top:500px;width:900px;height:1900px;border-radius:142px;background:linear-gradient(100deg,#8d8f92,#e6e7e9 6%,#7b7d80 12%,#55575a 50%,#7b7d80 88%,#e6e7e9 94%,#8d8f92);padding:7px;box-shadow:0 30px 110px rgba(10,44,42,.38);transform-origin:36% 33%;opacity:0}
+#bez{width:100%;height:100%;border-radius:136px;background:#050606;padding:17px}
+#scr{position:relative;width:852px;height:1852px;border-radius:119px;overflow:hidden;background:#fff}
+#isl{position:absolute;left:50%;top:24px;width:236px;height:68px;margin-left:-118px;border-radius:34px;background:#000;z-index:9}
+#sb{position:absolute;right:62px;top:38px;display:flex;gap:12px;align-items:center;z-index:9;filter:invert(1) brightness(.12)}#sb svg{height:32px;display:block}
+#sbt{position:absolute;left:84px;top:33px;font:600 38px/1.1 Inter;z-index:9;font-variant-numeric:tabular-nums}
+.pg{position:absolute;inset:0;background:#fff;opacity:0}
+/* profil */
+#pro .tb{position:absolute;left:0;right:0;top:112px;height:88px;display:flex;align-items:center;justify-content:center;font:700 40px Inter}
+#pro .tb i{position:absolute;left:44px;width:24px;height:24px;border-left:5px solid #0c1413;border-bottom:5px solid #0c1413;transform:rotate(45deg)}
+#pro .av{position:absolute;left:44px;top:214px;width:196px;height:196px;border-radius:50%;object-fit:cover;border:7px solid #fff;box-shadow:0 0 0 6px #E9A9B8}
+#pro .st{position:absolute;left:286px;right:40px;top:262px;display:flex;justify-content:space-between;text-align:left}#pro .st b{display:block;font:700 42px/1.1 Inter}#pro .st span{font:400 33px/1.35 Inter}
+#bio{position:absolute;left:44px;right:30px;top:436px;font:400 39px/1.36 Inter,'Noto Color Emoji';letter-spacing:-.01em}#bio b{font-weight:700}
+#cta{height:56px;margin-top:20px;font-weight:700;white-space:nowrap}#cta span.c{display:inline-block;width:4px;height:44px;background:#1D4ED8;vertical-align:-8px;margin-left:3px}
+#lnk{position:absolute;left:0;top:240px;height:60px;display:flex;align-items:center;gap:12px;color:#1D4ED8;font:700 39px/1 Inter;white-space:nowrap;transform-origin:0 50%;border-radius:16px}
+#lnk svg{width:38px;height:38px}
+#low{position:absolute;left:0;right:0;top:700px}
+.bt{display:flex;gap:16px;padding:0 44px}.bt div{flex:1;height:88px;border-radius:22px;background:#ECECEE;display:grid;place-items:center;font:700 36px Inter}.bt div:first-child{background:#0c1413;color:#fff}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:38px}.gr img{width:100%;height:352px;object-fit:cover;display:block}
+#pen{position:absolute;left:14px;top:602px;width:390px;height:88px;overflow:visible}#pen path{fill:none;stroke:#E4483B;stroke-width:9;stroke-linecap:round}
+/* page de réservation (textes et couleurs de la vraie page) */
+.bk{background:#F2EFE4}.bk .url2{position:absolute;left:0;right:0;top:0;height:204px;background:#fff;border-bottom:2px solid #E2DCCB;padding-top:122px;text-align:center;font:600 36px Inter;color:#0c1413}
+.hd{position:absolute;left:0;right:0;top:204px;height:248px;background:#103B38;color:#fff;padding:36px 44px}.hd p{font:600 25px Inter;letter-spacing:.28em;color:#E3F57A}.hd h1{font:900 72px/1.05 'Inter Tight';letter-spacing:-.035em;margin-top:10px;white-space:nowrap}.hd span{font:400 33px Inter;color:rgba(255,255,255,.8);display:block;margin-top:8px}
+.ct{position:absolute;left:40px;right:40px;top:488px}.ct.up{top:240px}
+.sp{display:flex;gap:12px;margin-bottom:30px}.sp i{flex:1;height:10px;border-radius:9px;background:#E2DCCB}.sp i.on{background:#103B38}
+.ct h2{font:700 56px/1.1 Inter;letter-spacing:-.025em}.ct .mu{font:400 33px/1.4 Inter;color:#4F6158;margin-top:6px}
+.sv{display:flex;align-items:center;margin-top:22px;background:#fff;border:3px solid #E2DCCB;border-radius:32px;padding:24px 30px}.sv div{flex:1}.sv b{font:600 41px/1.2 Inter;display:block}.sv small{font:400 33px/1.4 Inter;color:#4F6158;display:block}.sv tt{font:700 34px/1.3 'JetBrains Mono'}
+.sv em,.go{font:700 37px Inter;background:#103B38;color:#fff;border-radius:60px;padding:22px 42px}
+.dy{display:flex;gap:14px;margin-top:30px}.dy div{width:122px;height:142px;flex:none;border-radius:28px;border:3px solid #E2DCCB;background:#fff;text-align:center;padding-top:20px;font:900 44px 'Inter Tight'}.dy small{display:block;font:700 25px Inter;color:#4F6158;letter-spacing:.05em;margin-bottom:6px}.dy .on{background:#103B38;color:#E3F57A;border-color:#103B38}.dy .on small{color:#fff}
+.ct h3{font:700 40px Inter;margin:34px 0 20px}.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sl div{height:104px;border-radius:24px;border:3px solid #E2DCCB;background:#fff;display:grid;place-items:center;font:700 36px 'JetBrains Mono'}.sl .no{opacity:.38;text-decoration:line-through}.sl .hit{background:#103B38;color:#E3F57A;border-color:#103B38}
+.rc{border:3px solid #E2DCCB;border-radius:32px;padding:26px 30px;margin-top:26px;background:#fff;font:600 39px/1.35 Inter}.rc span{font:400 33px/1.4 Inter;color:#4F6158;display:block}
+.f2{display:flex;gap:20px}.fd{flex:1;margin-top:26px;font:600 32px Inter}.fd div{margin-top:10px;height:98px;border-radius:24px;border:3px solid #E2DCCB;background:#fff;display:flex;align-items:center;padding:0 28px;font:500 38px Inter}
+.go{border-radius:30px;height:112px;display:grid;place-items:center;margin-top:36px;font-size:40px}
+.ok{width:170px;height:170px;border-radius:50%;background:#103B38;margin:56px auto 34px;display:grid;place-items:center}.ok svg{width:90px}
+.gc{margin-top:40px;border-radius:46px;background:linear-gradient(#103B38,#0A2C2A);color:#fff;padding:40px;font:400 37px/1.7 Inter,'Noto Color Emoji'}.gc p:first-child{display:flex;justify-content:space-between;font-weight:700}
+#tap{position:absolute;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(16,59,56,.28);border:5px solid rgba(255,255,255,.9);opacity:0;z-index:8}
+/* étiquettes */
+.h{position:absolute;left:60px;display:flex;flex-direction:column;align-items:flex-start;opacity:0}
+.h span{background:#F2EFE4;color:#103B38;font:900 104px/1 'Inter Tight','Noto Color Emoji';letter-spacing:-.04em;word-spacing:.06em;padding:16px 34px 24px;border-radius:26px;white-space:nowrap;margin-top:-8px;transform-origin:0 100%;box-shadow:0 14px 40px rgba(10,44,42,.16)}
+.h span.t{font:700 48px/1 Inter,'Noto Color Emoji';letter-spacing:0;padding:18px 28px;margin:0 0 22px;border-radius:60px;background:#fff;font-variant-numeric:tabular-nums}
+.h span.g{background:#103B38;color:#E3F57A}
+/* conversation */
+#chat{position:absolute;inset:0}
+.m{position:absolute;opacity:0;font:600 60px/1.2 Inter,'Noto Color Emoji';letter-spacing:-.02em;padding:30px 42px 34px;border-radius:54px;box-shadow:0 18px 50px rgba(10,44,42,.16);white-space:nowrap}
+.m.a{right:60px;background:#103B38;color:#fff;border-bottom-right-radius:16px;transform-origin:100% 100%}.m.b{left:60px;background:#fff;border-bottom-left-radius:16px;transform-origin:0 100%}.m.x{background:#E4483B}
+.d{position:absolute;left:0;right:0;text-align:center;opacity:0}.d span{display:inline-block;font:700 38px/1 Inter;color:#103B38;background:rgba(255,255,255,.85);border-radius:40px;padding:14px 28px;font-variant-numeric:tabular-nums}
+#rw{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(10,44,42,.20) 0 5px,transparent 5px 14px)}
+#rw b{position:absolute;left:50%;top:760px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:#103B38;display:grid;place-items:center}#rw svg{width:190px;fill:#E3F57A;margin-left:-22px}
+/* notification */
+#nt{position:absolute;left:44px;right:44px;top:236px;height:176px;border-radius:56px;background:rgba(250,252,251,.93);display:flex;align-items:center;gap:28px;padding:0 36px 0 30px;opacity:0;box-shadow:0 24px 70px rgba(10,44,42,.34)}
+#nt svg{width:112px;height:112px;flex:none}#nt div{flex:1}#nt b{display:flex;justify-content:space-between;font:700 45px/1.3 Inter,'Noto Color Emoji'}#nt em{font:400 35px/1.6 Inter;color:rgba(12,20,19,.55)}#nt span{font:400 42px/1.3 Inter;white-space:nowrap;letter-spacing:-.015em}
+#end{position:absolute;inset:0;background:#103B38;color:#F2EFE4;padding:0 70px 200px;display:flex;flex-direction:column;justify-content:center;transform:translateY(100%)}
+.wm{font:900 200px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em;flex:none}
+#end p{font:700 60px/1.28 Inter;margin-top:56px}.url{margin-top:56px;align-self:flex-start;background:#E3F57A;color:#0A2C2A;border-radius:36px;padding:32px 52px;font:700 64px Inter}
+</style>
+<img id="bg"><svg id="heart" viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-8.500-5.300-9.900-10.200C1 6.900 3.600 4 6.700 4c2.200 0 4 1.200 5.300 3.200C13.300 5.200 15.100 4 17.300 4c3.100 0 5.700 2.900 4.600 6.800C20.500 15.700 12 21 12 21z"/></svg>
+<div id="phone"><div id="bez"><div id="scr">
+<div class="pg" id="pro"><div class="tb"><i></i>yournailstudio</div><img class="av" src="009/g2.jpg"><div class="st"><div><b>214</b><span>posts</span></div><div><b>1,208</b><span>followers</span></div><div><b>312</b><span>following</span></div></div>
+<div id="bio"><b>Your Nail Studio</b><br>Gel · Extensions · Nail art<br>📍 Sliema, Malta<div id="cta"></div><div id="lnk"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.600" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></svg><span>getbackto.eu/b/yournailstudio</span></div></div>
+<svg id="pen" viewBox="0 0 420 112" preserveAspectRatio="none"><path d="M330 14C210 -4 40 2 14 48 C-8 96 130 108 230 104 C340 100 420 78 408 44 C396 12 290 4 200 10"/></svg>
+<div id="low"><div class="bt"><div>Follow</div><div>Message</div></div><div class="gr"><img src="009/g0.jpg"><img src="009/g1.jpg"><img src="009/g2.jpg"><img src="009/g3.jpg"><img src="009/g4.jpg"><img src="009/g5.jpg"><img src="009/g6.jpg"><img src="009/g7.jpg"><img src="009/g8.jpg"></div></div></div>
+<div class="pg bk" id="p1"><div class="url2">getbackto.eu</div><div class="hd"><p>BOOK WITH</p><h1>Your Nail Studio</h1><span>Closed now · Sliema</span></div><div class="ct"><div class="sp"><i class="on"></i><i></i><i></i></div><h2>Choose a service</h2><div class="sv"><div><b>Nail art</b><small>1 h 15 min</small><tt>€45</tt></div><em id="b1">Book</em></div><div class="sv"><div><b>Gel nails</b><small>45 min</small><tt>€30</tt></div><em>Book</em></div><div class="sv"><div><b>Refill</b><small>1 h</small><tt>€28</tt></div><em>Book</em></div></div></div>
+<div class="pg bk" id="p2"><div class="url2">getbackto.eu</div><div class="ct up"><div class="sp"><i class="on"></i><i class="on"></i><i></i></div><h2>Pick a time</h2><p class="mu">Nail art · 1 h 15 min · €45</p><div class="dy"><div><small>THU</small>31</div><div class="on"><small>SAT</small>2</div><div><small>MON</small>4</div><div><small>TUE</small>5</div><div><small>WED</small>6</div><div><small>THU</small>7</div></div><h3>Saturday 2 January</h3><div class="sl"><div class="no">09:00</div><div>10:30</div><div class="no">11:45</div><div class="no">13:30</div><div id="b2">15:00</div><div>16:30</div></div></div></div>
+<div class="pg bk" id="p3"><div class="url2">getbackto.eu</div><div class="ct up"><div class="sp"><i class="on"></i><i class="on"></i><i class="on"></i></div><h2>Your details</h2><div class="rc">Nail art<span>Sat 2 Jan at 15:00 · 1 h 15 min</span></div><div class="f2"><div class="fd">First name<div>Sarah</div></div><div class="fd">Last name<div>Borg</div></div></div><div class="fd">Mobile number<div>+356 7900 0000</div></div><div class="go" id="b3">✓&nbsp; Confirm booking</div></div></div>
+<div class="pg bk" id="p4"><div class="url2">getbackto.eu</div><div class="ct up"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#E3F57A" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4.500 12.500l5 5 10-11"/></svg></div><h2 style="text-align:center">You’re booked, Sarah!</h2><p class="mu" style="text-align:center">See you at Your Nail Studio.</p><div class="gc"><p>Nail art<span>€45</span></p><p>📅 Sat 2 Jan at <b>15:00</b></p><p>🔔 Reminder the day before</p></div></div></div>
+<div id="tap"></div><div id="isl"></div><div id="sbt"></div><div id="sb"><svg viewBox="0 0 38 24" fill="#fff"><rect y="15" width="6.500" height="9" rx="2"/><rect x="10" y="10.500" width="6.500" height="13.500" rx="2"/><rect x="20" y="5.500" width="6.500" height="18.500" rx="2"/><rect x="30" width="6.500" height="24" rx="2"/></svg><svg viewBox="0 0 34 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M3 9.500a20 20 0 0 1 28 0M9 15.500a11.500 11.500 0 0 1 16 0"/><circle cx="17" cy="21" r="1.400" fill="#fff"/></svg><svg viewBox="0 0 54 24"><rect x="1.200" y="1.200" width="46" height="21.600" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.200"/><rect x="4.500" y="4.500" width="34" height="15" rx="4" fill="#fff"/><path d="M50.500 8.500v7c2-.8 2.800-2 2.800-3.500s-.8-2.700-2.800-3.500z" fill="#fff" opacity=".6"/></svg></div></div></div></div>
+<div id="chat"></div><div id="rw"><b><svg viewBox="0 0 24 24"><path d="M12 5v14L2 12zM22 5v14L12 12z"/></svg></b></div>
+<div id="nt"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#103B38"/><g transform="translate(9 7) scale(.86)" color="#F2EFE4"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="14"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></g></svg><div><b>📅 New booking<em>22:48</em></b><span>Sarah · Nail art · Sat 2 Jan, 15:00</span></div></div>
+<div id="hs"></div>
+<div id="end"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div><p>Your own booking link.<br>Free during our pilot in Malta,<br>for at least 30 days.</p><div class="url">getbackto.eu</div></div>
+<script>
+// seek(t) dessine l'image à t secondes. A : « DM to book » (2 jours). Retour en arrière. B : le lien (1 minute).
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const pop=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9)},ease=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)};
+// [début, fin, haut en pixels, petite étiquette, ligne 1, ligne 2, retard de la ligne 2]
+const HEADS=[[0,1.7,680,'','She loves your nails.','She won’t book.',0],[1.7,2.9,1150,'🌙 22:47','She opens','your bio.',.3],[2.9,4.5,236,'','No link. Just','“DM to book.”',.3],
+ [8.8,10.75,236,'','Same night.','Change one line.',.3],[10.75,12.83,236,'','She taps.','She picks.',.35],[12.83,13.84,236,'','Done.','At 22:48.',.2],
+ [13.84,14.85,1150,'🌙 22:48','She’s sorted.','So are you.',.3],[15.2,16.9,905,'','You wake up','to a booking.',.25]];
+$('#hs').innerHTML=HEADS.map(h=>`<div class="h" style="top:${h[2]}px">${h[3]?`<span class="t">${h[3]}</span>`:''}<span>${h[4]}</span><span class="g">${h[5]}</span></div>`).join('');
+// conversation : [moment, type, haut, texte]
+const CH=[[4.5,'d',250,'Wednesday 22:48'],[4.6,'a',330,'Hi! 😍 Free Saturday?'],[5.2,'d',500,'Thursday 09:20'],[5.3,'b',580,'Hi! Yes 😊 What time?'],[5.8,'d',750,'Thursday 13:05'],[5.9,'a',830,'3 pm? How much is it?'],[6.4,'d',1000,'Thursday 20:31'],[6.5,'b',1080,'€45 💅 Shall I book you in?'],[7.1,'d',1250,'Friday 11:02'],[7.3,'a x',1330,'Sorry, I went<br>somewhere else 🙈']];
+$('#chat').innerHTML=CH.map(c=>c[1]=='d'?`<div class="d" style="top:${c[2]}px"><span>${c[3]}</span></div>`:`<div class="m ${c[1]}" style="top:${c[2]}px">${c[3]}</div>`).join('');
+const HE=[...document.querySelectorAll('.h')],CE=[...$('#chat').children],PL=$('#pen path').getTotalLength();$('#pen path').style.strokeDasharray=PL;
+const A='DM to book 💌',B='Book here 👇',AC=[...A],BC=[...B];
+// pages : [id, début, fin] ; touches : [moment, élément]
+const PG=[['pro',2.9,4.5],['pro',8.8,10.82],['p1',10.82,11.55],['p2',11.55,12.2],['p3',12.2,12.83],['p4',12.83,13.84]];
+const TAPS=[[10.6,'#lnk span'],[11.32,'#b1'],[12.0,'#b2'],[12.62,'#b3']];
+function seek(t){
+ t+=1e-4;
+ HE.forEach((h,i)=>{const [a,b,,,,,d]=HEADS[i],on=t>=a&&t<b;h.style.opacity=on?1:0;if(on)[...h.children].forEach(s=>{const g=s.className=='g',dl=g?d:0,p=i==0&&!g||i==0?1:pop((t-a-dl)/.4);s.style.opacity=i==0||t-a>=dl?1:0;if(i==0)s.style.fontSize='96px';s.style.transform=`translateY(${(1-p)*60}px) rotate(${g?-1.600:0}deg)`})});
+ // j'aime : double tap
+ {const x=t-.35,p=pop(x/.35),o=cl((x-.75)/.25);$('#heart').style.opacity=x>0&&x<1?1-o:0;$('#heart').style.transform=`translateY(${-60*o}px) scale(${.3+.7*p+.15*o}) rotate(-8deg)`}
+ // téléphone
+ const on=t>=2.9&&t<4.5||t>=8.8&&t<13.84;$('#phone').style.opacity=on?1:0;
+ if(on){const a=t<5?2.9:8.8,p=ease((t-a)/.45);let z=1;if(t<5)z=1+.17*io((t-3.35)/.5);else z=1.17-.17*io((t-10.5)/.3);
+  $('#phone').style.transform=`translateY(${(t<5?(1-p)*1300:(1-ease((t-a)/.3))*90)+(z-1)*600}px) scale(${z})`;
+  PG.forEach(([id])=>$('#'+id).style.opacity=0);
+  PG.forEach(([id,s,e])=>{if(t>=s&&t<e){const q=$('#'+id);q.style.opacity=1;const k=id=='pro'?1:ease((t-s)/.28);q.style.transform=`translateX(${(1-k)*160}px)`;q.style.zIndex=3}else if(!PG.some(g=>g[0]==id&&t>=g[1]&&t<g[2])){const q=$('#'+id);q.style.zIndex=1;if(e<=t&&t<e+.28&&id!='pro'||id=='pro'&&t>=10.82&&t<11.1){q.style.opacity=1;q.style.transform='none'}}});
+  $('#sbt').textContent=t<12.83?'22:47':'22:48';
+  // la ligne qui change
+  let s=A,cur=false;if(t>=9.15){cur=t<10.35;const del=cl((t-9.15)/.4),ty=cl((t-9.62)/.45);s=del<1?AC.slice(0,Math.round(AC.length*(1-del))).join(''):BC.slice(0,Math.round(BC.length*ty)).join('')}
+  $('#cta').innerHTML=s+(cur?'<span class="c"></span>':'');
+  const l=pop((t-10.12)/.4);$('#lnk').style.opacity=t>=10.12?1:0;$('#lnk').style.transform=`scale(${.6+.4*l})`;
+  $('#low').style.transform=`translateY(${60*(t<5?0:ease((t-10.05)/.3))}px)`;
+  $('#pen').style.opacity=t<5||t<9.15?1:0;$('#pen path').style.strokeDashoffset=PL*(1-(t<5?io((t-3.45)/.45):1));$('#pen').style.opacity=(t>3.45&&t<5||t>5&&t<9.15)?1:0;
+  const sr=$('#scr').getBoundingClientRect(),tp=TAPS.find(k=>t>=k[0]-.12&&t<k[0]+.2),T=$('#tap');
+  if(tp){const r=$(tp[1]).getBoundingClientRect(),x=t-tp[0];T.style.left=(r.left+r.width/2-sr.left)/z+'px';T.style.top=(r.top+r.height/2-sr.top)/z+'px';T.style.opacity=cl((x+.12)/.08)*(1-cl((x-.1)/.1));T.style.transform=`scale(${x<0?1.25-2*(x+.12):1+x*1.500})`}else T.style.opacity=0;
+  $('#b2').className=t>=12.0?'hit':'';['#b1','#b3'].forEach((q,i)=>{const x=t-[11.32,12.62][i];$(q).style.transform=`scale(${x>0&&x<.18?.94:1})`});
+  const ck=(t-12.9)/.3;$('.ok').style.transform=`scale(${pop((t-12.83)/.4)})`;$('.ok path').style.strokeDasharray=1;$('.ok path').style.strokeDashoffset=1-io(ck);
+ }
+ // conversation, puis retour en arrière
+ const v=t<8.2?t:8.2-4.2*Math.pow((t-8.2)/.55,1.2),shake=t>7.3&&t<7.7?Math.sin((t-7.3)*60)*14*(1-(t-7.3)/.4):0;
+ CE.forEach((e,i)=>{const c=CH[i],x=v-c[0],s=t>=4.5&&t<8.8&&x>=0;e.style.opacity=s?1:0;const p=c[1]=='d'?1:pop(x/.38);e.style.transform=`translateX(${i==9?shake:0}px) scale(${.55+.45*p})`});
+ $('#rw').style.opacity=t>=8.2&&t<8.8?cl((t-8.2)/.08):0;$('#rw').style.backgroundPositionY=`${-t*900}px`;$('#rw b').style.transform=`scale(${pop((t-8.2)/.3)})`;
+ // notification
+ {const x=t-14.9,p=ease(x/.45);$('#nt').style.opacity=x>0?cl(x/.12):0;$('#nt').style.transform=`translateY(${(1-p)*-160}px) scale(${.9+.1*p})`}
+ const e=t-16.36;$('#end').style.transform=`translateY(${e<0?100:(1-ease(e/.5))*100}%)`;$('.wm svg').style.transform=`rotate(${300*(1-ease((e-.1)/.9))}deg)`;
+ [['#end p',.22],['.url',.48]].forEach(([q,d])=>{const p=pop((e-d)/.4),z=$(q);z.style.opacity=e>d?1:0;z.style.transform=`translateY(${(1-p)*50}px)`});
+}
+seek(0);
+</script></html>
