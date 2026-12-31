@@ -19,6 +19,7 @@ les musiques se cherchent avec Actions → « Chercher des vidéos et des sons �
 | House loops 103 simple mix 120 bpm.wav | josefpres | 64 s | CC0 | 120, house (006) | https://freesound.org/people/josefpres/sounds/606950 | https://cdn.freesound.org/previews/606/606950_5674468-hq.mp3 |
 | House loops 010 short version with drums 120 bmp.wav | josefpres | 8 s | CC0 | 120, house, courte | https://freesound.org/people/josefpres/sounds/564372 | https://cdn.freesound.org/previews/564/564372_5674468-hq.mp3 |
 | 2023-06-13 - 164 - 119 bpm - disco funk groove | hardcore scm | 32 s | CC0 | 119, disco-funk ; silence après 24 s (009) | https://freesound.org/people/hardcore%20scm/sounds/729781 | https://cdn.freesound.org/previews/729/729781_1882330-hq.mp3 |
+| FUNK IT | MadGravityStudio | 198 s | CC0 | 106, funk (basse, batterie, synthé) ; plein à partir de 24 s (010) | https://freesound.org/people/MadGravityStudio/sounds/717168 | https://cdn.freesound.org/previews/717/717168_11042058-hq.mp3 |
 | Arcade Aroma | Touda | 72 s | CC0 | 107,7, joyeux (007) | https://freesound.org/people/Touda/sounds/614130 | https://cdn.freesound.org/previews/614/614130_5848783-hq.mp3 |
 | Strolling Stripes | code_box | 32 s | CC0 | env. 82 ou 165, dessin animé, contrebasse (009) | https://freesound.org/people/code_box/sounds/520845 | https://cdn.freesound.org/previews/520/520845_10962806-hq.mp3 |
 | Disco/Funk Loop [v2] | YellowTree | 36 s | BY 4.0 | non mesuré, disco-funk | https://freesound.org/people/YellowTree/sounds/563244 | https://cdn.freesound.org/previews/563/563244_1954411-hq.mp3 |

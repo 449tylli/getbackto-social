@@ -71,7 +71,7 @@ Installation :
 6. ✅ Ajouter un client au téléphone en 10 secondes (007)
 7. ✅ Pas de commission : tes clients restent les tiens (008)
 8. ✅ Le lien dans la bio Instagram (009)
-9. À domicile : ton adresse reste privée
+9. ✅ À domicile : ton adresse reste privée (010)
 10. Demander un avis au bon moment
 11. Jours de congé : bloqués en un geste
 12. Massage : ne plus répondre pendant une séance
