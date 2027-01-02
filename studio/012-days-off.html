@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/900.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css"><link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#fff;font-family:Inter,'Noto Color Emoji';color:#0A2C2A}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F2EFE4}.s>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* titre : deux étiquettes, le chiffre pris et le chiffre gagné */
+.q{position:absolute;left:104px;display:flex;flex-direction:column;align-items:flex-start}
+.q b{font:900 116px/1 'Inter Tight','Noto Color Emoji';letter-spacing:-.045em;word-spacing:.05em;padding:12px 34px 24px;border-radius:28px;background:#F2EFE4;color:#103B38;margin-top:-6px;white-space:nowrap}.q b.g{background:#103B38;color:#E3F57A}
+.n{font:700 38px/1 Inter;background:#103B38;color:#E3F57A;border-radius:50px;padding:19px 30px 20px;margin-bottom:22px;white-space:nowrap}
+.w{font:700 42px/1 Inter,'Noto Color Emoji';background:#fff;border-radius:50px;padding:22px 34px;margin-top:22px;white-space:nowrap}
+/* feuilles de calendrier */
+.cal{position:absolute;left:104px;width:872px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.d{height:236px;border-radius:32px;background:#fff;text-align:center;box-shadow:0 14px 36px rgba(10,44,42,.2);padding-top:22px;position:relative}
+.d i{display:block;font:700 32px/1 Inter;color:#4F6158}.d b{display:block;font:900 112px/1 'Inter Tight';letter-spacing:-.04em;color:#103B38;margin-top:4px}.d u{display:block;text-decoration:none;font:600 30px/1 Inter;letter-spacing:-.02em;color:#4F6158;margin-top:10px;white-space:nowrap}
+.d.y{background:#103B38}.d.y i{color:#F2EFE4}.d.y b,.d.y u{color:#E3F57A}.d.y u{font-weight:700}
+.t{position:absolute;left:104px;width:872px;background:#fff;border-radius:32px;padding:28px 36px 30px;font:500 40px/1.32 Inter,'Noto Color Emoji';letter-spacing:-.015em;box-shadow:0 14px 36px rgba(10,44,42,.16)}
+.soft{filter:blur(8px) brightness(1.06);transform:scale(1.05)}
+#card{position:absolute;left:104px;width:872px;top:430px;background:#fff;border-radius:44px;padding:14px 42px 0;box-shadow:0 20px 60px rgba(10,44,42,.2);overflow:hidden}
+.r{display:grid;grid-template-columns:1fr 150px 150px;align-items:center;height:104px;border-bottom:2px solid #E8E4D8;font:700 42px/1 Inter;letter-spacing:-.025em}.r span+span{text-align:center}.r.h{height:74px;font:600 32px/1 Inter;color:#4F6158;letter-spacing:-.01em}
+.r.z{background:#103B38;color:#E3F57A;margin:0 -42px;padding:0 42px;height:124px;border:0;font:900 62px/1 'Inter Tight'}
+#end{position:absolute;left:0;right:0;bottom:0;background:#103B38;color:#F2EFE4;padding:46px 104px 62px;border-radius:56px 56px 0 0}#end h2{font:900 96px/.98 'Inter Tight';letter-spacing:-.04em;word-spacing:.05em}
+#end p{font:500 39px/1.34 Inter;letter-spacing:-.015em;margin-top:20px}#end p.l{color:#E3F57A;font-weight:600;font-size:35px;margin-top:14px;letter-spacing:-.02em;white-space:nowrap}
+.wm{font:900 72px/1 'Inter Tight';letter-spacing:-.065em;display:flex;align-items:center;white-space:nowrap}.wm svg{width:.78em;height:.78em;margin-left:-.04em;position:relative;top:.085em}
+.ft{margin-top:32px;display:flex;justify-content:space-between;align-items:center}.url{background:#E3F57A;color:#0A2C2A;border-radius:28px;padding:24px 36px;font:700 42px/1 Inter}
+/* téléphone façon iPhone */
+#ph{position:absolute;left:210px;top:84px;width:660px;height:1380px;border-radius:108px;padding:6px;background:linear-gradient(100deg,#8d8f92,#e6e7e9 6%,#7b7d80 12%,#55575a 50%,#7b7d80 88%,#e6e7e9 94%,#8d8f92);box-shadow:0 30px 80px rgba(10,44,42,.35)}
+#ph>div{height:100%;border-radius:102px;background:#050606;padding:13px}#sc{position:relative;height:100%;border-radius:90px;overflow:hidden;background:#F2EFE4}
+#isl{position:absolute;left:50%;top:20px;width:176px;height:50px;margin-left:-88px;border-radius:30px;background:#000}
+#sc .tm{position:absolute;left:66px;top:30px;font:600 29px/1 Inter}#sc .bt{position:absolute;right:50px;top:32px;height:24px}
+.do{position:absolute;left:22px;right:22px;top:98px;background:#fff;border-radius:40px;padding:28px 26px 400px}
+.do h3{font:700 38px/1 Inter;letter-spacing:-.02em;display:flex;align-items:center;gap:18px;margin-bottom:22px}.do h3 span{width:62px;height:62px;border-radius:18px;background:#F6E5DC;display:grid;place-items:center}
+.li{background:#F2EFE4;border-radius:24px;padding:20px 24px 21px;margin-top:13px;font:700 32px/1.2 Inter;letter-spacing:-.025em;position:relative;white-space:nowrap}.li small{display:block;font:500 27px/1.2 Inter,'Noto Color Emoji';color:#4F6158;margin-top:6px;letter-spacing:-.01em}.li svg{position:absolute;right:20px;top:34px;width:34px}
+</style>
+<div class="s" id="s1"><img data-p="towel" style="height:1640px;top:-240px"><div class="q" style="bottom:100px"><div class="n">Malta 2027</div><b style="font-size:140px">Take 7 days.</b><b class="g" style="font-size:140px">Get 18 off.</b><div class="w">The beauty pro’s calendar trick 👉</div></div></div>
+
+<div class="s" id="s2"><img data-p="door" style="height:1830px;top:-200px;width:1220px;left:-130px"><div class="q" style="top:100px"><div class="n">March · St Joseph’s</div><b>Take 1 day.</b><b class="g">Get 3.</b></div>
+<div class="cal" style="bottom:304px"><div class="d"><i>Fri</i><b>19</b><u>Public holiday</u></div><div class="d y"><i>Sat</i><b>20</b><u>You take it</u></div><div class="d"><i>Sun</i><b>21</b><u>Sunday</u></div></div>
+<div class="t" style="bottom:100px">Saturday regulars? Offer them<br><b>Thursday evening</b> before anyone else.</div></div>
+
+<div class="s" id="s3"><img data-p="lemon" style="height:1710px;top:-350px;width:1140px;left:-50px"><div class="q" style="top:100px"><div class="n">March · Easter + Freedom Day</div><b>Take 3 days.</b><b class="g">Get 6.</b></div>
+<div class="cal" style="bottom:100px"><div class="d"><i>Fri</i><b>26</b><u>Good Friday</u></div><div class="d y"><i>Sat</i><b>27</b><u>You take it</u></div><div class="d"><i>Sun</i><b>28</b><u>Easter</u></div><div class="d y"><i>Mon</i><b>29</b><u>You take it</u></div><div class="d y"><i>Tue</i><b>30</b><u>You take it</u></div><div class="d"><i>Wed</i><b>31</b><u>Freedom Day</u></div></div></div>
+
+<div class="s" id="s4"><img data-p="lagoon" style="height:1680px;top:-180px;width:112%;left:-6%"><div class="q" style="top:100px"><div class="n">June · two long weekends</div><b>Take 2 days.</b><b class="g">Get 6.</b></div>
+<div class="cal" style="bottom:100px"><div class="d y"><i>Sat</i><b>5</b><u>You take it</u></div><div class="d"><i>Sun</i><b>6</b><u>Sunday</u></div><div class="d"><i>Mon</i><b>7</b><u>Sette Giugno</u></div><div class="d"><i>Sun</i><b>27</b><u>Sunday</u></div><div class="d y"><i>Mon</i><b>28</b><u>You take it</u></div><div class="d"><i>Tue</i><b>29</b><u>L-Imnarja</u></div></div></div>
+
+<div class="s" id="s5"><img data-p="boat" style="height:1440px;top:0"><div class="q" style="top:100px"><div class="n">September · Independence Day</div><b>Take 1 day.</b><b class="g">Get 3.</b></div>
+<div class="cal" style="bottom:100px"><div class="d"><i>Sun</i><b>19</b><u>Sunday</u></div><div class="d y"><i>Mon</i><b>20</b><u>You take it</u></div><div class="d"><i>Tue</i><b>21</b><u>Public holiday</u></div></div></div>
+
+<div class="s" id="s6"><img class="soft" data-p="sea"><div class="q" style="top:100px"><div class="n" style="font-family:Inter,'Noto Color Emoji'">Save this 🔖</div><b style="font-size:104px">Your 2027 breaks</b></div>
+<div id="card"><div class="r h"><span>Dates</span><span>You take</span><span>You get</span></div><div class="r"><span>19–21 March</span><span>1</span><span>3</span></div><div class="r"><span>26–31 March</span><span>3</span><span>6</span></div><div class="r"><span>5–7 June</span><span>1</span><span>3</span></div><div class="r"><span>27–29 June</span><span>1</span><span>3</span></div><div class="r" style="border:0"><span>19–21 September</span><span>1</span><span>3</span></div><div class="r z"><span>Total</span><span>7</span><span>18</span></div></div>
+<div class="t" style="top:1174px;font-size:32px;padding:20px 36px 21px;width:auto;white-space:nowrap">If you work Mon–Sat and close on public holidays.</div></div>
+
+<div class="s" id="s7"><img data-p="coast" style="height:1620px;top:-100px"><div id="ph"><div><div id="sc"><div id="isl"></div><span class="tm">9:41</span><svg class="bt" viewBox="0 0 106 24"><g fill="#111"><rect y="15" width="6" height="9" rx="2"/><rect x="9" y="10" width="6" height="14" rx="2"/><rect x="18" y="5" width="6" height="19" rx="2"/><rect x="27" width="6" height="24" rx="2"/></g><rect x="51" y="1" width="46" height="22" rx="7" fill="none" stroke="#111" stroke-opacity=".45" stroke-width="2"/><rect x="54.500" y="4.500" width="34" height="15" rx="4" fill="#111"/><path d="M100 8.500v7c2-.8 2.800-2 2.800-3.500s-.8-2.700-2.800-3.500z" fill="#111" opacity=".5"/></svg>
+<div class="do"><h3><span><svg width="36" viewBox="0 0 24 24" fill="none" stroke="#A34D29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M10 14l4 4M14 14l-4 4"/></svg></span>Days off</h3>
+<div class="li">Fri 19 Mar – Sun 21 Mar<small>Sleep</small><svg data-t></svg></div><div class="li">Fri 26 Mar – Wed 31 Mar<small>Easter with the family</small><svg data-t></svg></div><div class="li">Sat 5 Jun – Mon 7 Jun<small>Beach. Phone off 🏖️</small><svg data-t></svg></div><div class="li">Sun 27 Jun – Tue 29 Jun<small>Gozo</small><svg data-t></svg></div></div></div></div></div>
+<div id="end"><h2>Block them today.</h2><p>First day, last day, done. Clients can’t book those dates on your page.</p><p class="l">Free during our pilot in Malta, for at least 30 days.</p><div class="ft"><div class="wm"><span>GetBackt</span><svg viewBox="0 0 100 100"><path d="M24.4 45.5 A26 26 0 1 0 46.4 24.3" fill="none" stroke="currentColor" stroke-width="16"/><path d="M26 27 L46 7 L48 47 Z" fill="currentColor"/></svg></div><div class="url">getbackto.eu</div></div></div></div>
+<script>const bg=new URLSearchParams(location.search).get('bg');document.querySelectorAll('img').forEach(i=>i.src=bg+'/'+i.dataset.p+'.jpg')
+document.querySelectorAll('[data-t]').forEach(s=>s.outerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#4F6158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>')</script></html>

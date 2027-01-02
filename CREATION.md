@@ -73,7 +73,7 @@ Installation :
 8. ✅ Le lien dans la bio Instagram (009)
 9. ✅ À domicile : ton adresse reste privée (010)
 10. ✅ Demander un avis au bon moment (011)
-11. Jours de congé : bloqués en un geste
+11. ✅ Jours de congé : bloqués en un geste (012)
 12. Massage : ne plus répondre pendant une séance
 13. Tatoueur : trop de DM, pas assez de rendez-vous
 14. Annuler sans appeler : le client gère seul
